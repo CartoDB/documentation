@@ -1139,7 +1139,7 @@ The output table will contain all the input columns enriched with Data Observato
 ```sql
 CALL `carto-un`.carto.GRIDIFY_ENRICH(
     -- Input query
-    'SELECT geom FROM `cartobq.docs.twin_areas_target`',
+    'SELECT geom FROM `carto-public-resources.docs.twin_areas_target`',
     -- Grid params: grid type and level
     'quadbin', 15,
     -- Data Observatory enrichment

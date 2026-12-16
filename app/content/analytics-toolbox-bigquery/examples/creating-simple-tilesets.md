@@ -51,7 +51,7 @@ CALL `carto-un`.carto.CREATE_TILESET(
         WHERE route_type IS NOT NULL
     )
     ''',
-    "`cartobq.maps.usa_roads_tileset`",
+    "`carto-public-resources.maps.usa_roads_tileset`",
     null
 );
 ```
@@ -140,7 +140,7 @@ CALL `carto-un`.carto.CREATE_SIMPLE_TILESET(
     ON d.geoid = g.geoid
 ) _input
   ''',
-  R'''`cartobq.maps.blockgroup_pop`''',
+  R'''`carto-public-resources.maps.blockgroup_pop`''',
   R'''
   {
       "zoom_min": 0,

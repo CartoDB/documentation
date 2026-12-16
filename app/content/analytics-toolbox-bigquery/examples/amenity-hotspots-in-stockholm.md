@@ -10,7 +10,7 @@ categories:
 
 ## Identifying amenity hotspots in Stockholm
 
-In this example we are going to identify hotspots of amenity POIs in Stockholm using OpenStreetMap data and the [GETIS_ORD_H3](../../sql-reference/statistics/#getis_ord_h3) function of the statistics module. POIs data can be found in the publicly available `cartobq.docs.osm_pois_stockholm` table.
+In this example we are going to identify hotspots of amenity POIs in Stockholm using OpenStreetMap data and the [GETIS_ORD_H3](../../sql-reference/statistics/#getis_ord_h3) function of the statistics module. POIs data can be found in the publicly available `carto-public-resources.docs.osm_pois_stockholm` table.
 
 The process consists of three simple steps:
 * First, we retrieve all POIs from OpenstreetMaps which belong to the category "amenity".
@@ -24,7 +24,7 @@ WITH
   SELECT h3, CAST(COUNT(*) AS FLOAT64) AS n_amenity_pois,
   FROM (
     SELECT `carto-un`.carto.H3_FROMGEOGPOINT(geom, 9) AS h3,
-    FROM cartobq.docs.osm_pois_stockholm
+    FROM `carto-public-resources.docs.osm_pois_stockholm`
     WHERE amenity IS NOT NULL )
   GROUP BY h3),
 

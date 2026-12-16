@@ -51,7 +51,7 @@ CALL `carto-un`.carto.CREATE_SIMPLE_TILESET(
       ON d.geoid = g.geoid
   ) _input
   ''',
-  R'''`cartobq.maps.blockgroup_pop`''',
+  R'''`carto-public-resources.maps.blockgroup_pop`''',
   R'''
   {
     "zoom_min": 0,
@@ -81,7 +81,7 @@ CALL `carto-un`.carto.CREATE_TILESET(
       ON d.geoid = g.geoid
   ) _input
   ''',
-  R'''`cartobq.maps.blockgroup_pop`''',
+  R'''`carto-public-resources.maps.blockgroup_pop`''',
   null
 );
 ```
@@ -102,7 +102,7 @@ CALL `carto-un`.carto.CREATE_TILESET(
       ON d.geoid = g.geoid
   ) _input
   ''',
-  R'''`cartobq.maps.blockgroup_pop`''',
+  R'''`carto-public-resources.maps.blockgroup_pop`''',
   STRUCT
   (
     null AS name,
@@ -202,7 +202,7 @@ Let's create a binned ramp visualization with the `colorBins()` helper function:
 ```
 
 * `attr`: name of the data attribute in your tileset.
-* `domain`: manual classification breaks. Click on [_Open TileJSON_](https://maps-api-v2.us.carto.com/user/ernestomb/bigquery/tileset?source=cartobq.maps.blockgroup_pop&format=tilejson&api_key=default_public) and find the `quantiles` section, which gives you the breaks for different quantile classifications.
+* `domain`: manual classification breaks. Click on [_Open TileJSON_](https://maps-api-v2.us.carto.com/user/ernestomb/bigquery/tileset?source=carto-public-resources.maps.blockgroup_pop&format=tilejson&api_key=default_public) and find the `quantiles` section, which gives you the breaks for different quantile classifications.
 * `colors`: Use an array of RGBA colors `[ [r, g, b, [a]] ]` , or just pick a [CARTOcolors](https://carto.com/carto-colors) ramp and use its name.
 
 ![Tileset Viewer II](/img/bq-analytics-toolbox/tiler/guides-viewer-2.png)

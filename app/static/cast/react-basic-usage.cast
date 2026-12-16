@@ -4941,7 +4941,7 @@
 [44.59846050000049,"o","\u001b[36m?\u001b[39m \u001b[1mEnter a table\u001b[22m \u001b[2m›\u001b[22m cartobq.public_account.retail_sto\u001b[46m\u001b[30m\u001b[30m \u001b[39m\u001b[30m\u001b[39m\u001b[49m"]
 [44.73546050000049,"o","\u001b[?25l\u001b[2K\u001b[1G\u001b[36m?\u001b[39m \u001b[1mEnter a table\u001b[22m \u001b[2m›\u001b[22m cartobq.public_account.retail_stor\u001b[46m\u001b[30m\u001b[30m \u001b[39m\u001b[30m\u001b[39m\u001b[49m"]
 [44.81346050000047,"o","\u001b[?25l\u001b[2K\u001b[1G\u001b[36m?\u001b[39m \u001b[1mEnter a table\u001b[22m \u001b[2m›\u001b[22m cartobq.public_account.retail_store\u001b[46m\u001b[30m\u001b[30m \u001b[39m\u001b[30m\u001b[39m\u001b[49m"]
-[45.035460500000504,"o","\u001b[?25l\u001b[2K\u001b[1G\u001b[36m?\u001b[39m \u001b[1mEnter a table\u001b[22m \u001b[2m›\u001b[22m cartobq.public_account.retail_stores\u001b[46m\u001b[30m\u001b[30m \u001b[39m\u001b[30m\u001b[39m\u001b[49m"]
+[45.035460500000504,"o","\u001b[?25l\u001b[2K\u001b[1G\u001b[36m?\u001b[39m \u001b[1mEnter a table\u001b[22m \u001b[2m›\u001b[22m carto-public-resources.public_account.retail_stores\u001b[46m\u001b[30m\u001b[30m \u001b[39m\u001b[30m\u001b[39m\u001b[49m"]
 [45.3354605000005,"o","\u001b[2K\u001b[1G\u001b[32m✔\u001b[39m \u001b[1mEnter a table\u001b[22m \u001b[2m·\u001b[22m \u001b[32mcartobq.public_account.retail_stores\u001b[39m"]
 [45.336460500000534,"o","\r\n"]
 [45.33846050000049,"o","\r\n"]

@@ -26,7 +26,7 @@
         type: deck.carto.MAP_TYPES.QUERY,
         source: `SELECT geom, vendor, 
                         TO_JSON_STRING(timestamps) AS timestamps 
-                   FROM cartobq.public_account.new_york_trips`,
+                   FROM `carto-public-resources.public_account.new_york_trips``,
         connection: 'bqconn',
         format: deck.carto.FORMATS.GEOJSON
       });

@@ -78,7 +78,7 @@
         id: 'places',
         connection: 'bqconn',
         type: deck.carto.MAP_TYPES.QUERY,
-        data: 'SELECT geom, name FROM cartobq.public_account.populated_places', 
+        data: 'SELECT geom, name FROM `carto-public-resources.public_account.populated_places`', 
         pointRadiusMinPixels: 3,
         getFillColor: [200, 0, 80],
       });

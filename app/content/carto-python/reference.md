@@ -171,7 +171,7 @@ Data values of each attribute are rounded down to the nearest value in the domai
 ```python
 layer = pdk.Layer(
     "CartoLayer",
-    data="SELECT geom, pct_higher_ed FROM `cartobq.public_account.higher_edu_by_county`",
+    data="SELECT geom, pct_higher_ed FROM `carto-public-resources.public_account.higher_edu_by_county`",
     type_=pdkc.MapType.QUERY,
     connection=pdkc.CartoConnection.CARTO_DW,
     credentials=pdkc.get_layer_credentials(carto_auth),
@@ -200,7 +200,7 @@ Data values of each attribute listed in the domain are mapped one to one with co
 ```python
 layer = pdk.Layer(
     "CartoLayer",
-    data="SELECT geom, landuse_type FROM `cartobq.public_account.wburg_parcels`",
+    data="SELECT geom, landuse_type FROM `carto-public-resources.public_account.wburg_parcels`",
     type_=pdkc.MapType.QUERY,
     connection=pdkc.CartoConnection.CARTO_DW,
     credentials=pdkc.get_layer_credentials(carto_auth),
@@ -244,7 +244,7 @@ Data values of each field are interpolated linearly across values in the domain 
 ```python
 layer = pdk.Layer(
     "CartoLayer",
-    data="SELECT geom, value FROM cartobq.public_account.temps",
+    data="SELECT geom, value FROM `carto-public-resources.public_account.temps`",
     type_=pdkc.MapType.QUERY,
     connection=pdkc.CartoConnection.CARTO_DW,
     credentials=pdkc.get_layer_credentials(carto_auth),

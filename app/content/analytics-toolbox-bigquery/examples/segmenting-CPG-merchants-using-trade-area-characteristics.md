@@ -17,7 +17,7 @@ In this example, we showcase how you can leverage [CARTO’s Analytics Toolbox f
 
 ### Step 1.- Defining the trade area for each merchant
 
-For this example, we will use the locations of restaurants and cafeterias in the high density urban areas surrounding the bay area of San Francisco, which you can find available at `cartobq.docs.cpg_product_launch_bay_area_store_locations`.
+For this example, we will use the locations of restaurants and cafeterias in the high density urban areas surrounding the bay area of San Francisco, which you can find available at `carto-public-resources.docs.cpg_product_launch_bay_area_store_locations`.
 
 To start with, the user needs to specify the trade areas of each merchant. This is done using the [GENERATE_TRADE_AREAS](https://docs.carto.com/analytics-toolbox-bigquery/sql-reference/cpg/#generate_trade_areas) function from the [Analytics Toolbox](https://docs.carto.com/analytics-toolbox/about-the-analytics-toolbox/). The inputs to the function are: 
 - The merchant locations.
@@ -31,7 +31,7 @@ Herein, as a method for the trade areas we have selected a `buffer` and we have 
 CALL `carto-un`.carto.GENERATE_TRADE_AREAS(
   --customer_query;
    '''
-   Select store_id, geom from `cartobq.docs.cpg_product_launch_bay_area_store_locations`
+   Select store_id, geom from `carto-public-resources.docs.cpg_product_launch_bay_area_store_locations`
 ''',
    --selecting the method
    'buffer',
@@ -94,10 +94,10 @@ CALL `carto-un`.carto.CUSTOMER_SEGMENTATION_ANALYSIS_DATA(
 -- Select the trade areas of merchants, can be pre-enriched trade areas
  R'''
  SELECT t.* EXCEPT(method, input_arguments), CAST(IFNULL(horeca_count,0) as FLOAT64) as horeca_count
- from `cartobq.docs.cpg_product_launch_bay_area_high_urban_trade_areas` t
+ from `carto-public-resources.docs.cpg_product_launch_bay_area_high_urban_trade_areas` t
  LEFT JOIN (SELECT a.store_id,count(*) as horeca_count
-FROM `cartobq.docs.cpg_product_launch_bay_area_high_urban_trade_areas` a
-CROSS JOIN `cartobq.docs.cpg_product_launch_bay_area_high_urban_trade_areas` b
+FROM `carto-public-resources.docs.cpg_product_launch_bay_area_high_urban_trade_areas` a
+CROSS JOIN `carto-public-resources.docs.cpg_product_launch_bay_area_high_urban_trade_areas` b
 WHERE ST_INTERSECTS(ST_CENTROID(b.geom), a.geom)
 GROUP BY a.store_id) c on t.store_id = c.store_id
  ''',
@@ -157,7 +157,7 @@ CALL `carto-un`.carto.RUN_CUSTOMER_SEGMENTATION(
 
 The output gives the customers´ locations assigned to segments, as well as a series of descriptive statistics that focus on features (e.g., the percentiles of the entire input data and of each segment, for each variable), or that focus on the quality of the model output.
 The output tables can be found at:
-- Segment assignment: `cartobq.docs.cpg_product_launch_bay_area_step_3_clusters`
+- Segment assignment: `carto-public-resources.docs.cpg_product_launch_bay_area_step_3_clusters`
 - Segments descriptives: `cartobq.docs.cpg_product_launch_bay_area_step_3_clusters_descr`
 - Clustering statistics: `cartobq.docs.cpg_product_launch_bay_area_step_3_clusters_stats`
 

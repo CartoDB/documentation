@@ -28,7 +28,7 @@ SELECT ST_BUFFER(ST_GEOGPOINT(-157.852587, 21.304390), 5000);
 
 ### Pizza Huts locations in Honolulu
 
-Next, we will find all Pizza Hut restaurants in Honolulu using [OpenStreetMaps's Planet Nodes dataset](https://carto.com/spatial-data-catalog/browser/dataset/osm_nodes_74461e34/), available through CARTO's Data Observatory. An extract of this table containing only the Points of Interest in Honolulu can be found in `cartobq.docs.honolulu_planet_nodes`.
+Next, we will find all Pizza Hut restaurants in Honolulu using [OpenStreetMaps's Planet Nodes dataset](https://carto.com/spatial-data-catalog/browser/dataset/osm_nodes_74461e34/), available through CARTO's Data Observatory. An extract of this table containing only the Points of Interest in Honolulu can be found in `carto-public-resources.docs.honolulu_planet_nodes`.
 
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
@@ -39,7 +39,7 @@ SET honolulu_buffer = ST_BUFFER(ST_GEOGPOINT(-157.852587, 21.304390), 5000);
 SELECT
 tag.value AS brand, geometry,
 FROM
-`cartobq.docs.honolulu_planet_nodes` d,
+`carto-public-resources.docs.honolulu_planet_nodes` d,
 UNNEST(all_tags) as tag
 WHERE ST_CONTAINS(honolulu_buffer, geometry)
 AND ((tag.value in ("Pizza Hut") AND tag.key = 'brand'))
@@ -93,7 +93,7 @@ Next, you can check the list of variables that are available to perform the enri
 CALL `carto-un`.carto.DATAOBS_SUBSCRIPTION_VARIABLES('carto-data.ac_yyr4gtk5',"variable_description LIKE '%population%'");
 ```
 
-After selecting the variables of interest, which in our case are the population values for males and females between 15 and 34 years old, we can perform the enrichment using the [DATAOBS_ENRICH_GRID](../../sql-reference/data/#dataobs_enrich_grid) procedure. Please note that the variables are uniquely identified using their _variable slug_. The result of this process can be found in `cartobq.docs.honolulu_pizza_aos_enriched`.
+After selecting the variables of interest, which in our case are the population values for males and females between 15 and 34 years old, we can perform the enrichment using the [DATAOBS_ENRICH_GRID](../../sql-reference/data/#dataobs_enrich_grid) procedure. Please note that the variables are uniquely identified using their _variable slug_. The result of this process can be found in `carto-public-resources.docs.honolulu_pizza_aos_enriched`.
 
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
@@ -109,7 +109,7 @@ SELECT * from `cartobq.docs.honolulu_pizza_aos`
 ('male_20_5264b51', 'sum'), ('male_21_72217bc7', 'sum'), ('male_22_to_24_74d5e2b8', 'sum'),
 ('male_25_to_29_cfc3a08b', 'sum'), ('male_30_to_34_36fbc24e', 'sum')],
 NULL,
-['cartobq.docs.honolulu_pizza_aos_enriched'],
+['carto-public-resources.docs.honolulu_pizza_aos_enriched'],
 'carto-data.ac_yyr4gtk5')
 ```
 
@@ -117,7 +117,7 @@ If you get stuck in any of the steps of this process, please refer to [this guid
 
 ### Process enrich data
 
-We are going to process our resulting enriched table to aggregate all the male and female population variables and store the result into a single column. The result can be found in `cartobq.docs.honolulu_pizza_aos_enriched_sum`.
+We are going to process our resulting enriched table to aggregate all the male and female population variables and store the result into a single column. The result can be found in `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum`.
 
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
@@ -133,9 +133,9 @@ SET features =
 );
 
 SET query =
- """ CREATE TABLE `cartobq.docs.honolulu_pizza_aos_enriched_sum` AS (SELECT h3id, """
+ """ CREATE TABLE `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum` AS (SELECT h3id, """
  || ARRAY_TO_STRING(features, " + ")  ||
- """ AS sum_pop FROM `cartobq.docs.honolulu_pizza_aos_enriched`)""";
+ """ AS sum_pop FROM `carto-public-resources.docs.honolulu_pizza_aos_enriched`)""";
 
 -- We execute such query
 EXECUTE IMMEDIATE query;
@@ -143,25 +143,25 @@ EXECUTE IMMEDIATE query;
 
 ### Calculate the minimum distance to a Pizza Hut
 
-In addition to the population, Pizza Hut would like to consider for the analysis the distance to the closest existing Pizza Hut as they would like to avoid cannibalization between their own restaurants. For that, for every cell of our grid we are going to compute the distance to every Pizza Hut restaurant using the [H3_DISTANCE](../../sql-reference/h3/#h3_distance) function, and then keep the minimum value. Please note that these distances are computed as the number of H3 cells of resolution 10 that separate a pair of locations, and therefore are only an approximation. The result can be found in `cartobq.docs.honolulu_pizza_aos_enriched_sum_wdist`.
+In addition to the population, Pizza Hut would like to consider for the analysis the distance to the closest existing Pizza Hut as they would like to avoid cannibalization between their own restaurants. For that, for every cell of our grid we are going to compute the distance to every Pizza Hut restaurant using the [H3_DISTANCE](../../sql-reference/h3/#h3_distance) function, and then keep the minimum value. Please note that these distances are computed as the number of H3 cells of resolution 10 that separate a pair of locations, and therefore are only an approximation. The result can be found in `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum_wdist`.
 
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
 DECLARE honolulu_buffer GEOGRAPHY;
 SET honolulu_buffer = ST_BUFFER(ST_GEOGPOINT(-157.852587, 21.304390), 5000);
 
-CREATE TABLE `cartobq.docs.honolulu_pizza_aos_enriched_sum_wdist` AS
+CREATE TABLE `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum_wdist` AS
 (
 WITH t1 AS (
  SELECT `carto-un`.carto.H3_FROMGEOGPOINT(geometry, 10) as h3id,
- FROM `cartobq.docs.honolulu_planet_nodes` d,
+ FROM `carto-public-resources.docs.honolulu_planet_nodes` d,
  UNNEST(all_tags) as tag
  WHERE ST_CONTAINS(honolulu_buffer, geometry)
  AND ((tag.value in ("Pizza Hut") AND tag.key = 'brand'))
   ),
 
 t2 AS (
-SELECT * FROM `cartobq.docs.honolulu_pizza_aos_enriched_sum`
+SELECT * FROM `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum`
 )
 
 SELECT t2.h3id, ANY_VALUE(t2.sum_pop) AS sum_pop, MIN(`carto-un`.carto.H3_DISTANCE(t2.h3id, t1.h3id)) AS dist
@@ -183,7 +183,7 @@ As can be seen in the query below, we are using both the `sum_pop` (total popula
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
 CALL `carto-un`.carto.COMMERCIAL_HOTSPOTS(
-  'cartobq.docs.honolulu_pizza_aos_enriched_sum_wdist',
+  'carto-public-resources.docs.honolulu_pizza_aos_enriched_sum_wdist',
   NULL,
   'h3id',
   'h3',
@@ -196,7 +196,7 @@ CALL `carto-un`.carto.COMMERCIAL_HOTSPOTS(
 
 ### Competitor analysis
 
-Finally, we are going to extract Pizza Hut's competitors from the `cartobq.docs.honolulu_planet_nodes` table and compute the local outlier factor (using the [LOF](../../sql-reference/statistics/#lof) function) to identify those that are very close to one another and those far from the others. This will give us an additional insight to decide where it would be more interesting to open a new restaurant. The result can be found in `cartobq.docs.honolulu_competitors_lof`.
+Finally, we are going to extract Pizza Hut's competitors from the `carto-public-resources.docs.honolulu_planet_nodes` table and compute the local outlier factor (using the [LOF](../../sql-reference/statistics/#lof) function) to identify those that are very close to one another and those far from the others. This will give us an additional insight to decide where it would be more interesting to open a new restaurant. The result can be found in `carto-public-resources.docs.honolulu_competitors_lof`.
 
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
@@ -206,7 +206,7 @@ SET honolulu_buffer = ST_BUFFER(ST_GEOGPOINT(-157.852587, 21.304390), 5000);
 -- We get all amenities tagged as restaurants or fast_food POIS in Honolulu
 WITH fast_food AS (
  SELECT CAST(id AS STRING) AS id , tag.value, geometry as geom
- FROM `cartobq.docs.honolulu_planet_nodes` d,
+ FROM `carto-public-resources.docs.honolulu_planet_nodes` d,
  UNNEST(all_tags) as tag
  WHERE ST_CONTAINS(honolulu_buffer, geometry)
  AND ((tag.value in ('fast_food', 'restaurant') AND tag.key = 'amenity'))

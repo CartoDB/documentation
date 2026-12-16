@@ -192,7 +192,7 @@ The output table will contain a column with the cell id, a column for each featu
 
 ```sql
 CALL `carto-un`.carto.GWR_GRID(
-    'cartobq.docs.airbnb_berlin_h3_qk_qb',
+    'carto-public-resources.docs.airbnb_berlin_h3_qk_qb',
     ['bedrooms', 'bathrooms'], -- [ beds feature, bathrooms feature ]
     'price', -- price (target variable)
     'h3_z6', 'h3', 3, 'gaussian', TRUE,
@@ -202,7 +202,7 @@ CALL `carto-un`.carto.GWR_GRID(
 
 ```sql
 CALL `carto-un`.carto.GWR_GRID(
-    'cartobq.docs.airbnb_berlin_h3_qk_qb',
+    'carto-public-resources.docs.airbnb_berlin_h3_qk_qb',
     ['bedrooms', 'bathrooms'], -- [ beds feature, bathrooms feature ]
     'price', -- price (target variable)
     'qb_z12', 'quadbin', 3, 'gaussian', TRUE,
@@ -692,7 +692,7 @@ This procedure uses [Ordinary kriging](https://en.wikipedia.org/wiki/Kriging) to
 
 ```sql
 CALL `carto-un`.carto.ORDINARY_KRIGING_TABLE(
-         'cartobq.docs.nasadem_jp_extract',
+         'carto-public-resources.docs.nasadem_jp_extract',
          'cartobq.docs.interp_points',
          NULL,
          50,
@@ -831,7 +831,7 @@ if your data is in lat/long format, you can still use this procedure by first co
 
 ```sql
 CALL `carto-un`.carto.SMOOTHING_MRF_QUADBIN(
-  'cartobq.docs.airbnb_berlin_h3_qk_qb',
+  'carto-public-resources.docs.airbnb_berlin_h3_qk_qb',
   'my-project.my-dataset.my-smoothing-table',
   'qb_z11',
   'price',

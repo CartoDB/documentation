@@ -20,7 +20,7 @@ For this particular example we are choosing the New York city subway stations to
 ```sql
 WITH data AS (
     SELECT ARRAY(
-        SELECT geom FROM `cartobq.docs.nyc_subway_stations`
+        SELECT geom FROM `carto-public-resources.docs.nyc_subway_stations`
     ) AS array_points
 ),
 delaunay_array AS (
@@ -33,7 +33,7 @@ delaunay_triangles AS (
 )
 
 SELECT ANY_VALUE(subways.geom) AS geom, COUNT(*) AS connections
-FROM `cartobq.docs.nyc_subway_stations` AS subways
+FROM `carto-public-resources.docs.nyc_subway_stations` AS subways
 JOIN delaunay_triangles
 ON ST_INTERSECTS(delaunay_triangles.geom, subways.geom)
 GROUP BY(subways.id)

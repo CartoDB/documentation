@@ -54,7 +54,7 @@
       // Fetch Data from CARTO
       const geojsonData = deck.carto.fetchLayerData({
           type: deck.carto.MAP_TYPES.QUERY,
-          source: `SELECT geom, scalerank FROM cartobq.public_account.airports_to_london WHERE scalerank > 7`,
+          source: `SELECT geom, scalerank FROM `carto-public-resources.public_account.airports_to_london` WHERE scalerank > 7`,
           connection: 'bqconn',
           format: deck.carto.FORMATS.GEOJSON
       });

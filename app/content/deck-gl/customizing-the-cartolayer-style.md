@@ -185,7 +185,7 @@ layer = new deck.carto.CartoLayer({
     id: 'my-layer',
     connection: 'bqconn',
     type: deck.carto.MAP_TYPES.QUERY,
-    data: 'SELECT geom, name, population FROM cartobq.public_account.populated_places',
+    data: 'SELECT geom, name, population FROM `carto-public-resources.public_account.populated_places`',
     getFillColor: d => colorScale(d.properties.population),
     pointRadiusMinPixels: 2.5
 });

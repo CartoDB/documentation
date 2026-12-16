@@ -40,7 +40,7 @@
           id: 'higher_edu_by_county',
           connection: 'bqconn',
           type: deck.carto.MAP_TYPES.QUERY,
-          data: 'SELECT geom, pct_higher_ed FROM cartobq.public_account.higher_edu_by_county',
+          data: 'SELECT geom, pct_higher_ed FROM `carto-public-resources.public_account.higher_edu_by_county`',
           getFillColor: deck.carto.colorBins({
             attr: 'pct_higher_ed',
             domain: [0, 20, 30, 40, 50, 60, 70],

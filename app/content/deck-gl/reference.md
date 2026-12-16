@@ -89,7 +89,7 @@ function App({viewState}) {
   const layer = new CartoLayer({
     type: MAP_TYPES.QUERY,
     connection: 'bigquery',
-    data: 'SELECT * FROM cartobq.testtables.points_10k',
+    data: 'SELECT * FROM `carto-public-resources.testtables.points_10k`',
     pointRadiusMinPixels: 2,
     getLineColor: [0, 0, 0, 200],
     getFillColor: [238, 77, 90],

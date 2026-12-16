@@ -22,7 +22,7 @@ For this, we can use the [GRIDIFY_ENRICH](https://docs.carto.com/analytics-toolb
 ```sql
 CALL `carto-un`.carto.GRIDIFY_ENRICH(
     -- Input query
-    'SELECT * FROM `cartobq.docs.twin_areas_iowa_liquor_sales_origin`',
+    'SELECT * FROM `carto-public-resources.docs.twin_areas_iowa_liquor_sales_origin`',
     -- Grid params: grid type and level
     'quadkey', 15,
     -- Data Observatory enrichment
@@ -35,7 +35,7 @@ CALL `carto-un`.carto.GRIDIFY_ENRICH(
     [('count_qualified','count')],
     0,"uniform",
     -- Output table
-    'cartobq.docs.twin_areas_origin_enriched')
+    'carto-public-resources.docs.twin_areas_origin_enriched')
 ```
 
 This map shows both the locations of the selected stores (_left_) as well as the enriched grid for the population variable (_right_)
@@ -48,7 +48,7 @@ Similarly, we can use this procedure to gridify and enrich the target areas for 
 ```sql
 CALL `carto-un`.carto.GRIDIFY_ENRICH(
     -- Input query
-     'SELECT geom FROM `cartobq.docs.twin_areas_target`',
+     'SELECT geom FROM `carto-public-resources.docs.twin_areas_target`',
     -- Grid params: grid type and level
     'quadkey', 15,
     -- Data Observatory enrichment
@@ -61,7 +61,7 @@ CALL `carto-un`.carto.GRIDIFY_ENRICH(
     [('count_qualified','count')],
     0,"uniform",
     -- Output table
-    'cartobq.docs.twin_areas_target_enriched');
+    'carto-public-resources.docs.twin_areas_target_enriched');
 ```
 
 as shown in this map
@@ -77,9 +77,9 @@ Once we gridified and enriched the origin and target areas, we can then run the 
 CALL
  `carto-un`.carto.FIND_TWIN_AREAS(
     -- Input queries
-    '''SELECT * FROM `cartobq.docs.twin_areas_origin_enriched`
+    '''SELECT * FROM `carto-public-resources.docs.twin_areas_origin_enriched`
                     LIMIT 1''',
-    '''SELECT * FROM `cartobq.docs.twin_areas_target_enriched`''',
+    '''SELECT * FROM `carto-public-resources.docs.twin_areas_target_enriched`''',
     -- Twin areas model inputs
     -- Grid type
     'quadkey',

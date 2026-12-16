@@ -25,7 +25,7 @@ const source = {
   id: STORES_SOURCE_ID,
   type: MAP_TYPES.TABLE,
   connection: 'bqconn',
-  data: 'cartobq.public_account.retail_stores',
+  data: 'carto-public-resources.public_account.retail_stores',
 };
 
 export default source;

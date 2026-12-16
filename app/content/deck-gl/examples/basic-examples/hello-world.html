@@ -34,7 +34,7 @@
           // For better performance retrieve only the fields needed  
           connection: 'bqconn',
           type: deck.carto.MAP_TYPES.QUERY,
-          data: 'SELECT geom, name FROM cartobq.public_account.populated_places', 
+          data: 'SELECT geom, name FROM `carto-public-resources.public_account.populated_places`', 
           getFillColor: [238, 77, 90],
           pointRadiusMinPixels: 2.5
         }),

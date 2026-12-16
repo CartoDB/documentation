@@ -26,7 +26,7 @@ It is compatible with the different versions of the CARTO Maps API (v1, v2, and 
         "grants": [
             {
                 "connection_name": "bqconn",
-                "source": "cartobq.public_account.populated_places"
+                "source": "carto-public-resources.public_account.populated_places"
             }
         ],
       
@@ -54,7 +54,7 @@ It is compatible with the different versions of the CARTO Maps API (v1, v2, and 
      id: 'places',
      connection: 'bqconn',
      type: MAP_TYPES.TABLE,
-     data: 'cartobq.public_account.populated_places',
+     data: 'carto-public-resources.public_account.populated_places',
      pointRadiusMinPixels: 2,
      getFillColor: [200, 0, 80],
    }),

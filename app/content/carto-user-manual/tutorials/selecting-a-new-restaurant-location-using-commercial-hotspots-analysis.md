@@ -62,7 +62,7 @@ In-depth content and more technical information regarding the exercise found at 
     SELECT
     tag.value AS brand, d.geometry as geom,
     FROM
-    `cartobq.docs.honolulu_planet_nodes` d,
+    `carto-public-resources.docs.honolulu_planet_nodes` d,
     UNNEST(all_tags) as tag,
     buffer as b
     WHERE ST_CONTAINS(b.geom, geometry)
@@ -96,10 +96,10 @@ In-depth content and more technical information regarding the exercise found at 
 
 8. We will then enrich the H3 grid with population variables, with the aim of looking for areas with a high density of males and females between 15 and 34 years old. For more detailed analysis of how we do that you can refer to [here](/analytics-toolbox-bigquery/examples/opening-a-new-pizza-hut-location-in-honolulu), under the heading "Enrich area of study".
 
-    We have already created the table for you, named `cartobq.docs.honolulu_pizza_aos_enriched`. You only need to add a new custom query, and run the query below:
+    We have already created the table for you, named `carto-public-resources.docs.honolulu_pizza_aos_enriched`. You only need to add a new custom query, and run the query below:
 
     ```sql
-    SELECT * EXCEPT (h3id), h3id as h3 FROM cartobq.docs.honolulu_pizza_aos_enriched
+    SELECT * EXCEPT (h3id), h3id as h3 FROM `carto-public-resources.docs.honolulu_pizza_aos_enriched`
     ```
 
     Rename the layer "Demographics enriched area of study" and reorder the layer to place as the bottom layer. Hover over a hexagon to see that there is data on population of age groups.
@@ -123,18 +123,18 @@ In-depth content and more technical information regarding the exercise found at 
     );
  
     SET query =
-    """ CREATE TABLE `cartobq.docs.honolulu_pizza_aos_enriched_sum` AS (SELECT h3id, """
+    """ CREATE TABLE `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum` AS (SELECT h3id, """
     || ARRAY_TO_STRING(features, " + ")  ||
-    """ AS sum_pop FROM `cartobq.docs.honolulu_pizza_aos_enriched`)""";
+    """ AS sum_pop FROM `carto-public-resources.docs.honolulu_pizza_aos_enriched`)""";
  
     -- We execute such query
     EXECUTE IMMEDIATE query;
     ```
 
-    We have already created the table for you, named `cartobq.docs.honolulu_pizza_aos_enriched_sum`. You only need to add a new custom query, and run the query below:
+    We have already created the table for you, named `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum`. You only need to add a new custom query, and run the query below:
 
     ```sql
-    SELECT * FROM cartobq.docs.honolulu_pizza_aos_enriched_sum
+    SELECT * FROM `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum`
     ```
 
     Rename the layer "Aggregated population" and reorder the layer to place as the bottom layer. Hover over a hexagon to see that there is now only one population value per hexagon (all the males and females 15 to 34).
@@ -146,18 +146,18 @@ In-depth content and more technical information regarding the exercise found at 
 10. In addition to the target population, we also want to consider the distance to the closest own store, in order to avoid cannibalization. To do this we calculate the distance of each hexagon to each store, and keep the minimum.
 
     ```sql
-    CREATE TABLE `cartobq.docs.honolulu_pizza_aos_enriched_sum_wdist` AS
+    CREATE TABLE `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum_wdist` AS
     (
     WITH t1 AS (
         SELECT `carto-un`.carto.H3_FROMGEOGPOINT(geometry, 10) as h3id,
-        FROM `cartobq.docs.honolulu_planet_nodes` d,
+        FROM `carto-public-resources.docs.honolulu_planet_nodes` d,
         UNNEST(all_tags) as tag
         WHERE ST_CONTAINS(ST_BUFFER(ST_GEOGPOINT(-157.852587, 21.304390), 5000), geometry)
         AND ((tag.value in ("Pizza Hut") AND tag.key = 'brand'))
     ),
  
     t2 AS (
-        SELECT * FROM `cartobq.docs.honolulu_pizza_aos_enriched_sum`
+        SELECT * FROM `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum`
     )
  
     SELECT t2.h3id, ANY_VALUE(t2.sum_pop) AS sum_pop, MIN(`carto-un`.carto.H3_DISTANCE(t2.h3id, t1.h3id)) AS dist
@@ -168,10 +168,10 @@ In-depth content and more technical information regarding the exercise found at 
     );
     ```
 
-    We have already created the table for you, named `cartobq.docs.honolulu_pizza_aos_enriched_sum_wdist`. You only need to add a new custom query, and run the query below:
+    We have already created the table for you, named `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum_wdist`. You only need to add a new custom query, and run the query below:
 
     ```sql
-    SELECT * EXCEPT (h3id), h3id as h3 FROM cartobq.docs.honolulu_pizza_aos_enriched_sum_wdist
+    SELECT * EXCEPT (h3id), h3id as h3 FROM `carto-public-resources.docs.honolulu_pizza_aos_enriched_sum_wdist`
     ```
 
     Rename the layer "Demographics and distance to closest location" and reorder the layer to place below "Own restaurant locations" and "Area of study". Hover over a hexagon to see that there is now one population value and distance value per hexagon (population between 15 and 34, and distance to closest own store).
@@ -184,7 +184,7 @@ In-depth content and more technical information regarding the exercise found at 
 
     ```sql
         CALL `carto-un`.carto.COMMERCIAL_HOTSPOTS(
-            'cartobq.docs.honolulu_pizza_aos_enriched_sum_wdist',
+            'carto-public-resources.docs.honolulu_pizza_aos_enriched_sum_wdist',
             NULL,
             'h3id',
             'h3',
@@ -194,10 +194,10 @@ In-depth content and more technical information regarding the exercise found at 
             0.01
         )
     ```
-    We have already created the table for you, named `cartobq.docs.honolulu_pizza_hotspots`. You only need to add a new custom query, and run the query below:
+    We have already created the table for you, named `carto-public-resources.docs.honolulu_pizza_hotspots`. You only need to add a new custom query, and run the query below:
 
     ```sql
-    SELECT ST_UNION_AGG(`carto-un`.carto.H3_BOUNDARY(index)) FROM `cartobq.docs.honolulu_pizza_hotspots`
+    SELECT ST_UNION_AGG(`carto-un`.carto.H3_BOUNDARY(index)) FROM `carto-public-resources.docs.honolulu_pizza_hotspots`
     ```
     Rename the layer "Proposed restaurant locations" and reorder the layer to place below "Own restaurant locations" and "Area of study". 
 
@@ -209,13 +209,13 @@ In-depth content and more technical information regarding the exercise found at 
 
     We will then combine this information with another data point, competitors, to identify the hotspots with the lowest presence of competition.  
 
-11. We are going to extract competitors from the `cartobq.docs.honolulu_planet_nodes` table and compute the local outlier factor (using the [LOF](/analytics-toolbox-bigquery/sql-reference/statistics/#lof) function) to identify those that are very close to one another and those far from the others.
+11. We are going to extract competitors from the `carto-public-resources.docs.honolulu_planet_nodes` table and compute the local outlier factor (using the [LOF](/analytics-toolbox-bigquery/sql-reference/statistics/#lof) function) to identify those that are very close to one another and those far from the others.
 
     ```sql
     -- We get all amenities tagged as restaurants or fast_food POIS in Honolulu
     WITH fast_food AS (
         SELECT CAST(id AS STRING) AS id , tag.value, geometry as geom
-        FROM `cartobq.docs.honolulu_planet_nodes` d,
+        FROM `carto-public-resources.docs.honolulu_planet_nodes` d,
         UNNEST(all_tags) as tag
         WHERE ST_CONTAINS(ST_BUFFER(ST_GEOGPOINT(-157.852587, 21.304390), 5000), geometry)
         AND ((tag.value in ('fast_food', 'restaurant') AND tag.key = 'amenity'))
@@ -227,10 +227,10 @@ In-depth content and more technical information regarding the exercise found at 
     )
     SELECT lof.* FROM lof_output, UNNEST(lof_output.lof) AS lof
     ```
-    We have already created the table for you, named `cartobq.docs.honolulu_competitors_lof`. You only need to add a new custom query, and run the query below:
+    We have already created the table for you, named `carto-public-resources.docs.honolulu_competitors_lof`. You only need to add a new custom query, and run the query below:
 
     ```sql
-    SELECT * EXCEPT (geo), geo as geom FROM `cartobq.docs.honolulu_competitors_lof`
+    SELECT * EXCEPT (geo), geo as geom FROM `carto-public-resources.docs.honolulu_competitors_lof`
     ```
     Rename the layer "Competitor LOF analysis" and reorder the layer to place below "Own restaurant locations". 
 
@@ -246,7 +246,7 @@ In-depth content and more technical information regarding the exercise found at 
     -- We get all amenities tagged as restaurants or fast_food POIS in Honolulu
     WITH fast_food AS (
         SELECT CAST(id AS STRING) AS id , tag.value, geometry as geom
-        FROM `cartobq.docs.honolulu_planet_nodes` d,
+        FROM `carto-public-resources.docs.honolulu_planet_nodes` d,
         UNNEST(all_tags) as tag
         WHERE ST_CONTAINS(ST_BUFFER(ST_GEOGPOINT(-157.852587, 21.304390), 5000), geometry)
         AND ((tag.value in ('fast_food', 'restaurant') AND tag.key = 'amenity'))
@@ -259,10 +259,10 @@ In-depth content and more technical information regarding the exercise found at 
     SELECT lof.* FROM lof_output, UNNEST(lof_output.lof) AS lof
     WHERE lof.lof < 1.2
     ```
-    Or if you are querying directly from the `cartobq.docs.honolulu_competitors_lof` table
+    Or if you are querying directly from the `carto-public-resources.docs.honolulu_competitors_lof` table
 
     ```sql
-    SELECT * EXCEPT (geo), geo as geom FROM `cartobq.docs.honolulu_competitors_lof`
+    SELECT * EXCEPT (geo), geo as geom FROM `carto-public-resources.docs.honolulu_competitors_lof`
     WHERE lof < 1.2
     ```
     Let´s investigate the result, seen below:

@@ -23,7 +23,7 @@ First, we calculate crime locations clusters using the `ST_CLUSTERKMEANS` functi
 WITH clustered_points AS
 (
     SELECT `carto-un`.carto.ST_CLUSTERKMEANS(ARRAY_AGG(ST_GEOGPOINT(longitude, latitude)), 5) AS cluster_arr
-    FROM cartobq.docs.chicago_crime_sample
+    FROM `carto-public-resources.docs.chicago_crime_sample`
 )
 SELECT cluster_element.cluster, cluster_element.geom AS geom FROM clustered_points, UNNEST(cluster_arr) AS cluster_element
 ```
@@ -41,7 +41,7 @@ Once we have split the sample of points into clusters, we can easily work with t
 WITH clustered_points AS
 (
     SELECT `carto-un`.carto.ST_CLUSTERKMEANS(ARRAY_AGG(ST_GEOGPOINT(longitude, latitude)), 5) AS cluster_arr
-    FROM cartobq.docs.chicago_crime_sample
+    FROM `carto-public-resources.docs.chicago_crime_sample`
 )
 SELECT cluster_element.cluster, `carto-un`.carto.ST_CENTERMEDIAN(ST_UNION_AGG(cluster_element.geom)) AS geom FROM clustered_points, UNNEST(cluster_arr) AS cluster_element GROUP BY cluster_element.cluster
 ```
