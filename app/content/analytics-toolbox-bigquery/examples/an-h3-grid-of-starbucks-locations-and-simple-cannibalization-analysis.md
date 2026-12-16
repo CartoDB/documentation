@@ -15,7 +15,7 @@ aliases:
 
 We are going to demonstrate how fast and easy it is to make a visualization of an H3 grid to identify the concentration of Starbucks locations in the US.
 
-The first step is to [import](https://cloud.google.com/bigquery/docs/batch-loading-data#loading_data_from_local_files) the Starbucks locations [dataset](https://libs.cartocdn.com/spatial-extension/samples/starbucks-locations-usa.csv) into a BigQuery table called `starbucks_locations_usa`. If you want to skip this step, you can use the publicly available table `cartobq.docs.starbucks_locations_usa` instead. Then, with a single query, we are going to calculate how many Starbucks locations fall within each H3 grid cell of resolution 4.
+The first step is to [import](https://cloud.google.com/bigquery/docs/batch-loading-data#loading_data_from_local_files) the Starbucks locations [dataset](https://libs.cartocdn.com/spatial-extension/samples/starbucks-locations-usa.csv) into a BigQuery table called `starbucks_locations_usa`. If you want to skip this step, you can use the publicly available table `carto-public-resources.docs.starbucks_locations_usa` instead. Then, with a single query, we are going to calculate how many Starbucks locations fall within each H3 grid cell of resolution 4.
 
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
@@ -24,7 +24,7 @@ WITH
   SELECT
     `carto-un`.carto.H3_FROMGEOGPOINT(geog, 4) AS h3id,
     COUNT(*) AS agg_total
-  FROM `cartobq.docs.starbucks_locations_usa`
+  FROM `carto-public-resources.docs.starbucks_locations_usa`
   GROUP BY h3id
   )
 SELECT
@@ -62,7 +62,7 @@ WITH
   SELECT
     `carto-un`.carto.H3_FROMGEOGPOINT(geog, 9) AS h3id,
     COUNT(*) AS agg_total
-  FROM `cartobq.docs.starbucks_locations_usa`
+  FROM `carto-public-resources.docs.starbucks_locations_usa`
   WHERE
     ST_INTERSECTS(geog,
       `carto-un`.carto.H3_BOUNDARY('8428d55ffffffff'))
@@ -87,7 +87,7 @@ WITH
   SELECT
     `carto-un`.carto.H3_FROMGEOGPOINT(geog, 9) AS h3id,
     COUNT(*) AS agg_total
-  FROM `cartobq.docs.starbucks_locations_usa`
+  FROM `carto-public-resources.docs.starbucks_locations_usa`
   WHERE
     ST_INTERSECTS(geog,
       `carto-un`.carto.H3_BOUNDARY('8428d55ffffffff'))

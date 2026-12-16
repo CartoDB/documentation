@@ -118,14 +118,14 @@ yarn hygen source new
 
 When you create a source in CARTO 3, you need to provide the connection name you want to use. CARTO provides a default `carto_dw`, but you probably want to [connect](https://gcp-us-east1.app.carto.com/connections/create) your own data warehouse to access your data.
 
-We are going to create a source pointing to the public BigQuery dataset `cartobq.public_account.retail_stores` using the `carto_dw` connection. 
+We are going to create a source pointing to the public BigQuery dataset `carto-public-resources.public_account.retail_stores` using the `carto_dw` connection. 
 
 ```shell
 $ hygen source new
 ✔ Name: · Stores
 ✔ Enter a valid connection name · carto_dw
 ✔ Choose type · table
-✔ Type a query · cartobq.public_account.retail_stores
+✔ Type a query · carto-public-resources.public_account.retail_stores
 ```
 
 ### Creating a layer

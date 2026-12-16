@@ -56,7 +56,7 @@
           new deck.carto.CartoLayer({
             connection: 'bqconn',
             type: deck.carto.MAP_TYPES.TILESET,
-            data: 'cartobq.public_account.nyc_taxi_points_demo_id',
+            data: 'carto-public-resources.public_account.nyc_taxi_points_demo_id',
             getFillColor: deck.carto.colorBins({
               attr: 'aggregated_total',
               domain: [10, 1e2, 1e3, 1e4, 1e5, 1e6],

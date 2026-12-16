@@ -40,7 +40,7 @@
           id: 'wburg_parcels',
           connection: 'bqconn',
           type: deck.carto.MAP_TYPES.QUERY,
-          data: 'SELECT geom, landuse_type FROM cartobq.public_account.wburg_parcels',
+          data: 'SELECT geom, landuse_type FROM `carto-public-resources.public_account.wburg_parcels`',
           getFillColor: deck.carto.colorCategories({
             attr: 'landuse_type',
             domain: [

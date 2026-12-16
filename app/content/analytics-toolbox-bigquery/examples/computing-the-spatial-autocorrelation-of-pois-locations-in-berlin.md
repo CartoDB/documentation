@@ -10,7 +10,7 @@ categories:
 
 ## Computing the spatial autocorrelation of POIs locations in Berlin
 
-In this example we are going to analyze the spatial correlation of POIs locations in Berlin using OpenStreetMap data and the [Moran's I](../../sql-reference/statistics/#morans_i_h3) function available in the statistics module. POIs data can be found in the publicly available `cartobq.docs.osm_pois_berlin` table.
+In this example we are going to analyze the spatial correlation of POIs locations in Berlin using OpenStreetMap data and the [Moran's I](../../sql-reference/statistics/#morans_i_h3) function available in the statistics module. POIs data can be found in the publicly available `carto-public-resources.docs.osm_pois_berlin` table.
 
 First, we are going to visually analyze the distribution of the POIs in the Berlin area by plotting the aggregation of POIs in each H3 cell of resolution 9. This can be done simply by applying the [H3_FROMGEOGPOINT](../../sql-reference/h3/#h3_fromgeogpoint) function to compute the H3 cell that each POI belongs to and then performing a group by to count the number of POIs inside each cell (<i style="font-style:italic">n_pois</i>).
 
@@ -27,7 +27,7 @@ WITH berlin AS (
     h3, CAST(COUNT(*) AS FLOAT64) AS n_pois
   FROM (
     SELECT `carto-un`.carto.H3_FROMGEOGPOINT(geom, 9) AS h3
-    FROM `cartobq.docs.osm_pois_berlin` )
+    FROM `carto-public-resources.docs.osm_pois_berlin` )
   GROUP BY h3)
 SELECT `carto-un`.carto.MORANS_I_H3(ARRAY_AGG(STRUCT(h3, n_pois)),
     1, 'exponential')

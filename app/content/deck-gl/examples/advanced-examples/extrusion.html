@@ -46,7 +46,7 @@
           id: 'mrli',
           connection: 'bqconn',
           type: deck.carto.MAP_TYPES.QUERY,
-          data: `SELECT geom, index FROM cartobq.public_account.mrli_ny_jan`,
+          data: `SELECT geom, index FROM `carto-public-resources.public_account_private.mrli_ny_jan``,
           getFillColor: deck.carto.colorBins({
             attr: 'index',
             domain: [0, 50, 150, 300, 600, 1000],

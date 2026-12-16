@@ -420,15 +420,15 @@ curl --location -g --request POST 'https://gcp-us-east1.api.carto.com/v3/tokens?
     "grants": [
         {
             "connection_name": "bqconn",
-            "source": "SELECT geom, scalerank FROM cartobq.public_account.ne_10m_railroads_public"
+            "source": "SELECT geom, scalerank FROM `carto-public-resources.public_account.ne_10m_railroads_public`"
         },
         {
             "connection_name": "bqconn",
-            "source": "cartobq.public_account.retail_stores"
+            "source": "carto-public-resources.public_account.retail_stores"
         },
         {
             "connection_name": "bqconn",
-            "source": "cartobq.maps.msft_buildings"
+            "source": "carto-public-resources.maps.msft_buildings"
         }
     ],
     "referers": []
@@ -466,7 +466,7 @@ export default {
         id: 'roads',
         connection: 'bqconn',
         type: MAP_TYPES.QUERY,
-        data: 'SELECT cartodb_id, the_geom_webmercator, scalerank FROM cartobq.public_account.ne_10m_railroads_public',
+        data: 'SELECT cartodb_id, the_geom_webmercator, scalerank FROM `carto-public-resources.public_account.ne_10m_railroads_public`',
         pickable: true,
         lineWidthScale: 20,
         lineWidthMinPixels: 2,
@@ -482,7 +482,7 @@ export default {
 
     const geojsonData = await getData({
       type: MAP_TYPES.TABLE,
-      source: `cartobq.public_account.retail_stores`,
+      source: `carto-public-resources.public_account.retail_stores`,
       connection: 'bqconn',
       format: FORMATS.GEOJSON
     })
@@ -511,7 +511,7 @@ export default {
         id: 'buildings',
         connection: 'bqconn', 
         type: MAP_TYPES.TILESET,
-        data: 'cartobq.public_account.msft_buildings',
+        data: 'carto-public-resources.public_account.msft_buildings',
         visible: false,
         pointRadiusUnits: 'pixels',
         getFillColor: [240, 142, 240]

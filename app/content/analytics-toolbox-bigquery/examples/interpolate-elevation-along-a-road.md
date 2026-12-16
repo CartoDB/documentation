@@ -13,7 +13,7 @@ In this example, we will perform kriging interpolation of the elevation along th
 
 ### Reference elevation data
 
-The elevation data that will be used as reference to perform the interpolation is composed of 50 elevation points within 500m of the route that were randomly sampled from [the NASADEM dataset](https://carto.com/spatial-data-catalog/browser/dataset/nasa_nasadem_e6e4b116/), available from [CARTO's Data Observatory](/data-observatory). This data can be accessed publicly from the table `cartobq.docs.nasadem_jp_extract` and is previewed in the map below:
+The elevation data that will be used as reference to perform the interpolation is composed of 50 elevation points within 500m of the route that were randomly sampled from [the NASADEM dataset](https://carto.com/spatial-data-catalog/browser/dataset/nasa_nasadem_e6e4b116/), available from [CARTO's Data Observatory](/data-observatory). This data can be accessed publicly from the table `carto-public-resources.docs.nasadem_jp_extract` and is previewed in the map below:
 
 <iframe height=800px width=100% style='margin-bottom:20px' src="https://gcp-us-east1.app.carto.com/map/9f8801c6-6a51-447f-860f-a433af169df7" title="Elevation data from Japan"></iframe>
 
@@ -37,9 +37,9 @@ Now let’s use the kriging interpolation stored procedure, [ORDINARY_KRIGING_TA
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
 CALL `carto-un`.carto.ORDINARY_KRIGING_TABLE(
-         'cartobq.docs.nasadem_jp_extract',
+         'carto-public-resources.docs.nasadem_jp_extract',
          'cartobq.docs.kriging_jp_interp_points',
-         'cartobq.docs.kriging_jp_result',
+         'carto-public-resources.docs.kriging_jp_result',
          50,
          1000,
          20,

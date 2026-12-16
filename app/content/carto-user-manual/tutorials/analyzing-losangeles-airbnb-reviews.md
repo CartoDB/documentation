@@ -172,10 +172,10 @@ SELECT
   cleanliness_rating_coef_estimate,
   location_rating_coef_estimate,
   intercept
-FROM `cartobq.docs.airbnb_la_h3_gwr`
+FROM `carto-public-resources.docs.airbnb_la_h3_gwr`
 ```
 
-Where `cartobq.docs.airbnb_la_h3_gwr` is the result from step 11. Run this query.
+Where `carto-public-resources.docs.airbnb_la_h3_gwr` is the result from step 11. Run this query.
 
 13. Style the layer.
 

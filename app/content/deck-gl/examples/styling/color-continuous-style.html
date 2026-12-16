@@ -40,7 +40,7 @@
           id: 'temps',
           connection: 'bqconn',
           type: deck.carto.MAP_TYPES.QUERY,
-          data: 'SELECT geom, value FROM cartobq.public_account.temps',
+          data: 'SELECT geom, value FROM `carto-public-resources.public_account.temps`',
           getFillColor: deck.carto.colorContinuous({
             attr: 'value',
             domain: [70, 75, 80, 85, 90, 95, 100],

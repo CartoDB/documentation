@@ -83,7 +83,7 @@ const deckOverlay = new deck.GoogleMapsOverlay({
         new deck.carto.CartoLayer({
             connection: 'bqconn',
             type: deck.carto.MAP_TYPES.TABLE,
-            data: `cartobq.public_account.retail_stores`,
+            data: `carto-public-resources.public_account.retail_stores`,
             getLineColor: [255, 255, 255],
             getFillColor: [238, 77, 90],
             pointRadiusMinPixels: 6,
@@ -172,7 +172,7 @@ deckOverlay.setMap(map);
           new deck.carto.CartoLayer({
             connection: 'bqconn',
             type: deck.carto.MAP_TYPES.TABLE,
-            data: `cartobq.public_account.retail_stores`,
+            data: `carto-public-resources.public_account.retail_stores`,
             getLineColor: [255, 255, 255],
             getFillColor: [238, 77, 90],
             pointRadiusMinPixels: 6,

@@ -110,7 +110,7 @@
       // Fetch Data from CARTO
       const { data: jsonFlightsData } =  await deck.carto.fetchLayerData({
         type: deck.carto.MAP_TYPES.QUERY,
-        source: `SELECT time1, time2, lat1, lat2, lon1, lon2, alt1, alt2 FROM cartobq.public_account.animated_deckgl_layer_flights`,
+        source: `SELECT time1, time2, lat1, lat2, lon1, lon2, alt1, alt2 FROM `carto-public-resources.public_account.animated_deckgl_layer_flights``,
         connection: 'bqconn',
         format: deck.carto.FORMATS.JSON
       });

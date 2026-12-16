@@ -39,7 +39,7 @@
         new deck.carto.CartoLayer({
           connection: 'bqconn',
           type: deck.carto.MAP_TYPES.QUERY,
-          data: 'SELECT geom, country_name FROM cartobq.public_account.world_population_2015',
+          data: 'SELECT geom, country_name FROM `carto-public-resources.public_account.world_population_2015`',
           getFillColor: [238, 77, 90],
           pointRadiusMinPixels: 4,
           pickable: true,

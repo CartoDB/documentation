@@ -260,15 +260,15 @@ curl --location -g --request POST 'https://gcp-us-east1.api.carto.com/v3/tokens?
     "grants": [
         {
             "connection_name": "bqconn",
-            "source": "SELECT geom, scalerank FROM cartobq.public_account.ne_10m_railroads_public"
+            "source": "SELECT geom, scalerank FROM `carto-public-resources.public_account.ne_10m_railroads_public`"
         },
         {
             "connection_name": "bqconn",
-            "source": "cartobq.public_account.retail_stores"
+            "source": "carto-public-resources.public_account.retail_stores"
         },
         {
             "connection_name": "bqconn",
-            "source": "cartobq.maps.msft_buildings"
+            "source": "carto-public-resources.maps.msft_buildings"
         }
     ],
     "referers": []
@@ -341,7 +341,7 @@ async getLayer() {
     id: this.id,
     connection: 'bqconn',
     type: MAP_TYPES.QUERY,
-    data: 'SELECT geom, scalerank FROM cartobq.public_account.ne_10m_railroads_public',
+    data: 'SELECT geom, scalerank FROM `carto-public-resources.public_account.ne_10m_railroads_public`',
     visible: this.visible,
     pickable: true,
     lineWidthScale: 20,

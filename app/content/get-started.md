@@ -345,7 +345,7 @@ This guide is intended for those users who want to perform spatial analytics nat
 
 {{% tutorialStep stepName="Intro"%}}
 
-In this example we are going to identify hotspots of amenity POIs in Stockholm using OpenStreetMap data and the [GETIS_ORD_H3](https://docs.carto.com/analytics-toolbox-bigquery/sql-reference/statistics/#getis_ord_h3) function available in the [statistics](https://docs.carto.com/analytics-toolbox-bigquery/sql-reference/statistics/) module. POIs can be found in the publicly available `cartobq.docs.osm_pois_stockholm` table (via the CARTO Data Warehouse or a BigQuery connection). We will implement this analysis using the SQL panel available for [adding data sources from SQL queries](https://docs.carto.com/carto-user-manual/maps/data-sources/#add-source-from-a-custom-query) in [Builder](https://docs.carto.com/carto-user-manual/maps/introduction/), but it can also be run directly on your BigQuery console.
+In this example we are going to identify hotspots of amenity POIs in Stockholm using OpenStreetMap data and the [GETIS_ORD_H3](https://docs.carto.com/analytics-toolbox-bigquery/sql-reference/statistics/#getis_ord_h3) function available in the [statistics](https://docs.carto.com/analytics-toolbox-bigquery/sql-reference/statistics/) module. POIs can be found in the publicly available `carto-public-resources.docs.osm_pois_stockholm` table (via the CARTO Data Warehouse or a BigQuery connection). We will implement this analysis using the SQL panel available for [adding data sources from SQL queries](https://docs.carto.com/carto-user-manual/maps/data-sources/#add-source-from-a-custom-query) in [Builder](https://docs.carto.com/carto-user-manual/maps/introduction/), but it can also be run directly on your BigQuery console.
 
 ![Final map](/img/get-started/at-pois-final-map.png)  
 
@@ -356,7 +356,7 @@ In this example we are going to identify hotspots of amenity POIs in Stockholm u
 In order to visualize the OpenStreetMap data that we are using for POIs, you can simply execute the following query:
 
 ```sql
-SELECT * FROM cartobq.docs.osm_pois_stockholm WHERE amenity IS NOT NULL
+SELECT * FROM `carto-public-resources.docs.osm_pois_stockholm` WHERE amenity IS NOT NULL
 ```
 
 ![Visualize pois](/img/get-started/at-visualize-pois.png)  
@@ -375,7 +375,7 @@ With the execution of the following query, we run the [H3_FROMGEOGPOINT](https:/
  SELECT h3, CAST(COUNT(*) AS FLOAT64) AS n_amenity_pois,
  FROM (
    SELECT `carto-un`.carto.H3_FROMGEOGPOINT(geom, 9) AS h3,
-   FROM cartobq.docs.osm_pois_stockholm
+   FROM `carto-public-resources.docs.osm_pois_stockholm`
    WHERE amenity IS NOT NULL )
  GROUP BY h3
  ```
@@ -402,7 +402,7 @@ WITH
  SELECT h3, CAST(COUNT(*) AS FLOAT64) AS n_amenity_pois,
  FROM (
    SELECT `carto-un`.carto.H3_FROMGEOGPOINT(geom, 9) AS h3,
-   FROM cartobq.docs.osm_pois_stockholm
+   FROM `carto-public-resources.docs.osm_pois_stockholm`
    WHERE amenity IS NOT NULL )
  GROUP BY h3),
  
@@ -525,7 +525,7 @@ $ hygen source new
 ✔ Name: · Stores
 ✔ Enter a valid connection name · bqconn
 ✔ Choose type · table
-✔ Type a query · cartobq.public_account.retail_stores
+✔ Type a query · carto-public-resources.public_account.retail_stores
 ```
 
 Finally you can create a layer using the source and view created in the previous steps:
