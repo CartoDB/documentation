@@ -42,7 +42,7 @@ For this analysis we will use samples of data from the following datasets:
 3. Let's first import the restaurants and cafés in Bay Area, which are the relevant subset of merchants we are interested in for our tutorial.  Go to "Add source from...", select "Custom query" and run the query below:
 
     ```sql
-    SELECT * FROM `cartobq.cpg_product_launch_bay_area_map.merchants`
+    SELECT * FROM `carto-public-resources.cpg_product_launch_bay_area_map.merchants`
     ```
     Rename the layer as "Restaurants and cafes".
 
@@ -62,7 +62,7 @@ For this analysis we will use samples of data from the following datasets:
     We have already created the table, which you can import into the map by creating a new source and running the following query:
 
     ```sql
-    SELECT * FROM `cartobq.cpg_product_launch_bay_area_map.trade_areas`
+    SELECT * FROM `carto-public-resources.cpg_product_launch_bay_area_map.trade_areas`
     ```
     If you have access to a Data Warehouse, you can run the SQL snippets below to create the trade areas and replicate the analysis. 
     
@@ -72,7 +72,7 @@ For this analysis we will use samples of data from the following datasets:
     --customers_query
     '''
     SELECT a.geoid as store_id,  geom,
-    FROM `cartobq.cpg_product_launch_bay_area_map.merchants` a
+    FROM `carto-public-resources.cpg_product_launch_bay_area_map.merchants` a
     JOIN `carto-demo-data.demo_tables.derived_spatialfeatures_usa_h3res8_v1_yearly_v2` b on `carto-un`.carto.H3_FROMGEOGPOINT(geom,8)=b.h3
     where closed_on is NULL and b.urbanity in ('remote','rural','Low_density_urban')
     AND CONTAINS_SUBSTR(top_category,'Restaurants and Other Eating Places')
@@ -92,7 +92,7 @@ For this analysis we will use samples of data from the following datasets:
     --customers_query
     '''
     SELECT a.geoid as store_id,  geom,
-    FROM `cartobq.cpg_product_launch_bay_area_map.merchants` a
+    FROM `carto-public-resources.cpg_product_launch_bay_area_map.merchants` a
     JOIN `carto-demo-data.demo_tables.derived_spatialfeatures_usa_h3res8_v1_yearly_v2` b on `carto-un`.carto.H3_FROMGEOGPOINT(geom,8)=b.h3
     where closed_on is NULL and b.urbanity in ('Medium_density_urban')
     AND CONTAINS_SUBSTR(top_category,'Restaurants and Other Eating Places')
@@ -112,7 +112,7 @@ For this analysis we will use samples of data from the following datasets:
     --customers_query
     '''
     SELECT a.geoid as store_id,  geom,
-    FROM `cartobq.cpg_product_launch_bay_area_map.merchants` a
+    FROM `carto-public-resources.cpg_product_launch_bay_area_map.merchants` a
     JOIN `carto-demo-data.demo_tables.derived_spatialfeatures_usa_h3res8_v1_yearly_v2` b on `carto-un`.carto.H3_FROMGEOGPOINT(geom,8)=b.h3
     where closed_on is NULL and b.urbanity in ('High_density_urban','Very_High_density_urban')
     AND CONTAINS_SUBSTR(top_category,'Restaurants and Other Eating Places')
@@ -149,7 +149,7 @@ For this analysis we will use samples of data from the following datasets:
     We have already created the table, which you can import into the map by creating a new source and running the following query:
 
     ```sql
-    SELECT * FROM `cartobq.cpg_product_launch_bay_area_map.trade_areas_enrich`
+    SELECT * FROM `carto-public-resources.cpg_product_launch_bay_area_map.trade_areas_enrich`
     ```
 
     If you have access to a Data Warehouse, you can run the SQL snippets below to create the trade areas and replicate the analysis. 
@@ -160,7 +160,7 @@ For this analysis we will use samples of data from the following datasets:
     -- Select the trade areas of merchants, can be pre-enriched trade areas
     R'''
     SELECT * EXCEPT(method,input_arguments)
-    FROM `cartobq.cpg_product_launch_bay_area_map.trade_areas`
+    FROM `carto-public-resources.cpg_product_launch_bay_area_map.trade_areas`
     WHERE st_intersectsbox(geom,-122.531181, 37.812490,-122.283507, 37.511955)
     ''',
     -- Data Observatory enrichment
@@ -170,7 +170,7 @@ For this analysis we will use samples of data from the following datasets:
     [("food_at_home",'avg'),("food_away_from_home",'avg')],
     R'''
     SELECT *
-    FROM `cartobq.cpg_product_launch_bay_area_map.consumer_spending`
+    FROM `carto-public-resources.cpg_product_launch_bay_area_map.consumer_spending`
     ''',
     --output_prefix
     'carto-dw-ac-dp1glsh.shared.product_launch_trade_areas_enriched_consspending'
@@ -191,7 +191,7 @@ For this analysis we will use samples of data from the following datasets:
     [("population", 'sum'), ("median_age",'avg'),("median_income_age_under_24",'avg'),("median_income_age_25_34",'avg'),("median_household_income",'avg')],
     R'''
     SELECT *
-    FROM `cartobq.cpg_product_launch_bay_area_map.sociodemographics`
+    FROM `carto-public-resources.cpg_product_launch_bay_area_map.sociodemographics`
     ''',
     --output_prefix
     'carto-dw-ac-dp1glsh.shared.product_launch_trade_areas_enriched_sociodemographics'
@@ -212,7 +212,7 @@ For this analysis we will use samples of data from the following datasets:
     [("hipster_culture", 'avg'), ("trendy_eats",'avg'),("ingredient_attentive",'avg'),("fueling_for_fitness",'avg'),("fitness_obsession",'avg')],
     R'''
     SELECT *
-    FROM `cartobq.cpg_product_launch_bay_area_map.geosocial_segments`
+    FROM `carto-public-resources.cpg_product_launch_bay_area_map.geosocial_segments`
     ''',
     --output_prefix
     'carto-dw-ac-dp1glsh.shared.product_launch_trade_areas_enriched_final'
@@ -232,7 +232,7 @@ For this analysis we will use samples of data from the following datasets:
 
     For more details regarding the output tables refer [here](https://docs.carto.com/analytics-toolbox-bigquery/sql-reference/cpg/#customer_segmentation_analysis_data). 
 
-7.  Let's explore the correlation between the variables. We have created a table using the table found in "cartobq.cpg_product_launch_bay_area_map.trade_areas_correlation":
+7.  Let's explore the correlation between the variables. We have created a table using the table found in "carto-public-resources.cpg_product_launch_bay_area_map.trade_areas_correlation":
 
     ![Variable correlation](/img/cloud-native-workspace/tutorials/tutorial20_map_cpg_product_launch_variable_correlation.png)
 
@@ -294,7 +294,7 @@ For this analysis we will use samples of data from the following datasets:
 
     ```sql
     SELECT merchants.*, enrich.* EXCEPT (store_id,geom), CONCAT("segment ", segments.cluster_7) AS segment
-    FROM `cartobq.cpg_product_launch_bay_area_map.merchants` merchants
+    FROM `carto-public-resources.cpg_product_launch_bay_area_map.merchants` merchants
     INNER JOIN `carto-dw-ac-dp1glsh.shared.product_launch_trade_areas_enriched_final_enrich` enrich
     ON merchants.geoid = enrich.store_id
     INNER JOIN `carto-dw-ac-dp1glsh.shared.product_launch_bay_area_results_clusters` segments
@@ -304,7 +304,7 @@ For this analysis we will use samples of data from the following datasets:
     We have already created the table, which you can import into the map by creating a new source and running the following query:
 
     ```sql
-    SELECT * FROM `cartobq.cpg_product_launch_bay_area_map.segmented_merchants`
+    SELECT * FROM `carto-public-resources.cpg_product_launch_bay_area_map.segmented_merchants`
     ```
 
     Rename the layer "Segmented merchants". Style according to the image below:

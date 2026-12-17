@@ -42,7 +42,7 @@ The geospatial data we use to estimate the TAM are samples from the following da
     Go to "Add source from...", select "Custom query" and run the query below:
 
     ```sql
-    WITH polygon as (SELECT `carto-un`.carto.H3_POLYFILL(geom,8) as h3s FROM `cartobq.cpg_territory_planning_map.chicago_boundary` as countries_boundaries)
+    WITH polygon as (SELECT `carto-un`.carto.H3_POLYFILL(geom,8) as h3s FROM `carto-public-resources.cpg_territory_planning_map.chicago_boundary` as countries_boundaries)
 
     SELECT h3 as geoid, `carto-un`.carto.H3_BOUNDARY(h3) as geom FROM polygon, polygon.h3s AS h3
     ```
@@ -53,7 +53,7 @@ The geospatial data we use to estimate the TAM are samples from the following da
 
     When the operation is finished, rename the source and layer to "Chicago H3 layer".
 
-    We have also saved it in the address "cartobq.cpg_territory_planning_map.chicago_h3_layer", so you can also select using a custom query.
+    We have also saved it in the address "carto-public-resources.cpg_territory_planning_map.chicago_h3_layer", so you can also select using a custom query.
 
     Delete all previous sources, leave only "Chicago H3 layer".
 
@@ -64,21 +64,21 @@ The geospatial data we use to estimate the TAM are samples from the following da
     * Sociodemographics: Ages 30-34 (AGECY3034), Ages 35-39 (AGECY3539), Ages 40-44 (AGECY4044), Ages 45-49 (AGECY4549), Average household size (HHDCYAVESZ)
     * Consumer spending: Personal care spend, annual per household (XCYPC3), Number of households (HHDCY7)
 
-    We have a table with the data located at "cartobq.cpg_territory_planning_map.ags_demographic_spending_chicago"
+    We have a table with the data located at "carto-public-resources.cpg_territory_planning_map.ags_demographic_spending_chicago"
 
     To perform this enrichment we use the [ENRICH_GRID](https://docs.carto.com/analytics-toolbox-bigquery/sql-reference/data/#enrich_grid). run this query in the Data Warehouse.
 
     ```sql
     CALL `carto-un`.carto.ENRICH_GRID(
     'h3',
-    'cartobq.cpg_territory_planning_map.chicago_h3_layer',
+    'carto-public-resources.cpg_territory_planning_map.chicago_h3_layer',
     'geoid',
     R'''
-    SELECT * EXCEPT (geoid) FROM `cartobq.cpg_territory_planning_map.ags_demographic_spending_chicago`
+    SELECT * EXCEPT (geoid) FROM `carto-public-resources.cpg_territory_planning_map.ags_demographic_spending_chicago`
     ''',
     'geom',
     [('age_30_34', 'sum'), ('age_35_39', 'sum') , ('age_40_44', 'sum'), ('age_45_49', 'sum'), ('average_household_size', 'avg') , ('personal_care_products_spending', 'avg'), ('households', 'sum')],
-    ['cartobq.cpg_territory_planning_map.chicago_h3_enriched']
+    ['carto-public-resources.cpg_territory_planning_map.chicago_h3_enriched']
     );
     ```
 
@@ -87,7 +87,7 @@ The geospatial data we use to estimate the TAM are samples from the following da
     As we have already created the resulting table, let's load using a custom query
 
     ```sql
-    SELECT * FROM `cartobq.cpg_territory_planning_map.chicago_h3_enriched`
+    SELECT * FROM `carto-public-resources.cpg_territory_planning_map.chicago_h3_enriched`
     ```
 
     Rename this layer "Chicago H3 enriched", and delete the source "Chicago H3 layer"
@@ -106,7 +106,7 @@ The geospatial data we use to estimate the TAM are samples from the following da
     personal_care_products_spending_avg as personal_care_spending,
     age_30_34_sum + age_35_39_sum + age_40_44_sum + age_45_49_sum as population_30_49,
     (households_sum * personal_care_products_spending_avg)*((age_30_34_sum + age_35_39_sum + age_40_44_sum + age_45_49_sum)/2)/(average_household_size_avg * households_sum) as total_addressable_market
-    FROM `cartobq.cpg_territory_planning_map.chicago_h3_enriched`
+    FROM `carto-public-resources.cpg_territory_planning_map.chicago_h3_enriched`
     WHERE average_household_size_avg <> 0 AND households_sum <> 0
     ```
     The TAM estimation formula calculates the total market spend for personal care products (households_sum * personal_care_products_spending_avg), and multiplies with the fraction representing men between the ages of 30-50 as part of the entire population (assuming this is the target consumer).
@@ -115,7 +115,7 @@ The geospatial data we use to estimate the TAM are samples from the following da
 
     When the operation is finished, rename the source and layer to "Personal care product TAM".
 
-    We have also saved it in the address "cartobq.cpg_territory_planning_map.chicago_h3_enriched_tam", so you can also select using a custom query.
+    We have also saved it in the address "carto-public-resources.cpg_territory_planning_map.chicago_h3_enriched_tam", so you can also select using a custom query.
 
     Delete all previous sources, leave only "Personal care product TAM".
 
@@ -195,7 +195,7 @@ The geospatial data we use to estimate the TAM are samples from the following da
 
     When the operation is finished, rename the source and layer to "Territory boundaries".
 
-    We have also saved it in the address "cartobq.cpg_territory_planning_map.territory_boundaries", so you can also select using a custom query.
+    We have also saved it in the address "carto-public-resources.cpg_territory_planning_map.territory_boundaries", so you can also select using a custom query.
 
     Delete the source of the previous step, leave only "Territory boundaries".
 
