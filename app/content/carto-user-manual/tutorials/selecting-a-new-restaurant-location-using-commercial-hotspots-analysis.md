@@ -76,15 +76,15 @@ In-depth content and more technical information regarding the exercise found at 
 7.  Next we will subdivide the area of study into H3 grid cells of resolution 10 using the query below:
 
     ```sql
-    CREATE TABLE `cartobq.docs.honolulu_pizza_aos` AS (
+    CREATE TABLE `<my-project>.<my-dataset>.honolulu_pizza_aos` AS (
         SELECT h3
         FROM UNNEST(`carto-un`.carto.H3_POLYFILL(ST_BUFFER(ST_GEOGPOINT(-157.852587, 21.304390), 5000), 10)) h3
     )
     ```
-    We have already created the table for you, named `cartobq.docs.honolulu_pizza_aos`. You only need to add a new custom query, and run the query below:
+    Once the table is created, add a new custom query, and run the query below:
 
     ```sql
-    SELECT * FROM cartobq.docs.honolulu_pizza_aos
+    SELECT * FROM `<my-project>.<my-dataset>.honolulu_pizza_aos`
     ````
     Ensure you select the spatial data type of the query as H3, on the top right hand side of the SQL Editor (see image).
 
@@ -118,7 +118,7 @@ In-depth content and more technical information regarding the exercise found at 
     SET features =
     (
         SELECT ARRAY_AGG(column_name)
-        FROM `cartobq.docs`.INFORMATION_SCHEMA.COLUMNS
+        FROM `carto-public-resources.docs`.INFORMATION_SCHEMA.COLUMNS
         WHERE table_name = 'honolulu_pizza_aos_enriched' AND NOT column_name IN ('h3id')
     );
  

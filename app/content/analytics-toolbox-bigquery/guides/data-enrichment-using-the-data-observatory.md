@@ -64,11 +64,11 @@ In this particular example we are going to enrich our data with the following va
 
 ### 4. Run the enrichment
 
-We are going to enrich an H3 grid of resolution 6 of the city of New York with the four Data Observatory variables chosen in the previous step. The data table is publicly available at `cartobq.docs.nyc_boundary_h3z6` and it was created by leveraging the [H3 polyfill function](https://docs.carto.com/analytics-toolbox-bigquery/sql-reference/h3/#h3_polyfill) of the Analytics Toolbox, through the following query:
+We are going to enrich an H3 grid of resolution 6 of the city of New York with the four Data Observatory variables chosen in the previous step. The data table, `<my-project>.<my-dataset>.nyc_boundary_h3z6`, is created by leveraging the [H3 polyfill function](https://docs.carto.com/analytics-toolbox-bigquery/sql-reference/h3/#h3_polyfill) of the Analytics Toolbox, through the following query:
 
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
-CREATE TABLE `cartobq.docs.nyc_boundary_h3z6` as
+CREATE TABLE `<my-project>.<my-dataset>.nyc_boundary_h3z6` as
 SELECT h3id FROM unnest(`carto-un`.carto.H3_POLYFILL(
 (SELECT urban_area_geom
 FROM `bigquery-public-data.geo_us_boundaries.urban_areas`
@@ -90,12 +90,12 @@ The following inputs are needed:
 CALL `carto-un`.carto.DATAOBS_ENRICH_GRID
 ('h3',
 R'''
-SELECT * from `cartobq.docs.nyc_boundary_h3z6`
+SELECT * from `<my-project>.<my-dataset>.nyc_boundary_h3z6`
 ''',
 'h3id',
 [('total_pop_3409f36f','sum'),('median_age_e4b1c48c','avg'),('income_per_capi_bfb55c80','avg'),('shop_eede86ac','count')],
 NULL,
-['cartobq.docs.nyc_boundary_h3z6_enriched'],
+['<my-project>.<my-dataset>.nyc_boundary_h3z6_enriched'],
 'carto-data.ac_lqe3zwgu')
 ```
 
@@ -106,7 +106,7 @@ NULL,
 
 ### 5. Analyze the enrichment result
 
-The table resulting from running the previous query, publicly available at `cartobq.docs.nyc_boundary_h3z6_enriched`, will include all the columns of the input query plus four additional columns, containing the value of each enrichment variable in each H3 cell. As shown below, the enrichment result can be analyzed with the help of a map and a set of interactive widgets created using Builder, our map making tool available from the CARTO Workspace.
+The table resulting from running the previous query, `<my-project>.<my-dataset>.nyc_boundary_h3z6_enriched`, will include all the columns of the input query plus four additional columns, containing the value of each enrichment variable in each H3 cell. As shown below, the enrichment result can be analyzed with the help of a map and a set of interactive widgets created using Builder, our map making tool available from the CARTO Workspace.
 
 <iframe height=800px width=100% style='margin-bottom:20px' src="https://gcp-us-east1.app.carto.com/map/92c0a1ed-31cf-47cb-acd8-9485c9f21194" title="Enrichment of an H3 grid of resolution 6 with sociodemographics and POIs data"></iframe>
 

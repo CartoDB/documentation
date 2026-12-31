@@ -693,7 +693,7 @@ This procedure uses [Ordinary kriging](https://en.wikipedia.org/wiki/Kriging) to
 ```sql
 CALL `carto-un`.carto.ORDINARY_KRIGING_TABLE(
          'carto-public-resources.docs.nasadem_jp_extract',
-         'cartobq.docs.interp_points',
+         '<my-project>.<my-dataset>.interp_points',
          NULL,
          50,
          1000,
@@ -782,7 +782,7 @@ if your data is in lat/long format, you can still use this procedure by first co
 
 ```sql
 CALL
-  `carto-un`.SMOOTHING_MRF_H3( "cartobq.docs.airbnb_berlin_h3_qk",
+  `carto-un`.SMOOTHING_MRF_H3( "carto-public-resources.docs.airbnb_berlin_h3_qk_qb",
     NULL,
     'h3_z7',
     'price',

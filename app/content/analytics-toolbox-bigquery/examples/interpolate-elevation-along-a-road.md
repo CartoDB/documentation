@@ -19,7 +19,7 @@ The elevation data that will be used as reference to perform the interpolation i
 
 ### Points to be interpolated
 
-Since the route is straight, we can easily calculate evenly distributed points along the route and use them as the points for which to perform the interpolation. The result can be publicly accessed from `cartobq.docs.kriging_jp_interp_points`.
+Since the route is straight, we can easily calculate evenly distributed points along the route and use them as the points for which to perform the interpolation. Save the result as a table, for example `<my-project>.<my-dataset>.kriging_jp_interp_points`.
 
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
@@ -38,7 +38,7 @@ Now let’s use the kriging interpolation stored procedure, [ORDINARY_KRIGING_TA
 ```sql
 CALL `carto-un`.carto.ORDINARY_KRIGING_TABLE(
          'carto-public-resources.docs.nasadem_jp_extract',
-         'cartobq.docs.kriging_jp_interp_points',
+         '<my-project>.<my-dataset>.kriging_jp_interp_points',
          'carto-public-resources.docs.kriging_jp_result',
          50,
          1000,

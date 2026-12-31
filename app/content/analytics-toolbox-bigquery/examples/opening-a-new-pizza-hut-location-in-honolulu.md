@@ -47,7 +47,7 @@ AND ((tag.value in ("Pizza Hut") AND tag.key = 'brand'))
 
 ### Polyfill area of study
 
-For our analysis, we will subdivide the area of study into H3 grid cells of resolution 10 using the [H3_POLYFILL](../../sql-reference/h3/#h3_polyfill) function. The result is stored in `cartobq.docs.honolulu_pizza_aos`.
+For our analysis, we will subdivide the area of study into H3 grid cells of resolution 10 using the [H3_POLYFILL](../../sql-reference/h3/#h3_polyfill) function. The result is stored in `<my-project>.<my-dataset>.honolulu_pizza_aos`.
 
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
@@ -55,7 +55,7 @@ DECLARE honolulu_buffer GEOGRAPHY;
 -- We use the ST_BUFFER to define a 5 km buffer centered in Honolulu
 SET honolulu_buffer = ST_BUFFER(ST_GEOGPOINT(-157.852587, 21.304390), 5000);
 
-CREATE TABLE `cartobq.docs.honolulu_pizza_aos` AS (
+CREATE TABLE `<my-project>.<my-dataset>.honolulu_pizza_aos` AS (
    SELECT h3id
    FROM UNNEST(`carto-un`.carto.H3_POLYFILL(honolulu_buffer, 10)) h3id
 )
@@ -100,7 +100,7 @@ After selecting the variables of interest, which in our case are the population 
 CALL `carto-un`.carto.DATAOBS_ENRICH_GRID
 ('h3',
 R'''
-SELECT * from `cartobq.docs.honolulu_pizza_aos`
+SELECT * from `<my-project>.<my-dataset>.honolulu_pizza_aos`
 ''',
 'h3id',
 [('female_15_to_17_eb1658f1', 'sum'), ('female_18_to_19_6d791436', 'sum'), ('female_20_f727dc', 'sum'),
@@ -128,7 +128,7 @@ DECLARE query STRING;
 SET features =
 (
  SELECT ARRAY_AGG(column_name)
- FROM `cartobq.docs`.INFORMATION_SCHEMA.COLUMNS
+ FROM `carto-public-resources.docs`.INFORMATION_SCHEMA.COLUMNS
  WHERE table_name = 'honolulu_pizza_aos_enriched' AND NOT column_name IN ('h3id')
 );
 

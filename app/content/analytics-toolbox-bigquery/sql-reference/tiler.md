@@ -183,7 +183,7 @@ CALL `carto-un`.carto.CREATE_SIMPLE_TILESET(
     FROM `carto-do-public-data.natural_earth.geography_glo_roads_410`
   ) _input
   ''',
-  R'''`cartobq.maps.natural_earth_roads`''',
+  R'''`<my-project>.<my-dataset>.natural_earth_roads`''',
   R'''
   {
     "properties":{
@@ -385,7 +385,7 @@ CALL `carto-un`.carto.CREATE_TILESET(
     FROM `carto-do-public-data.natural_earth.geography_glo_roads_410`
   )
   ''',
-  R'''`cartobq.maps.natural_earth_roads`''',
+  R'''`<my-project>.<my-dataset>.natural_earth_roads`''',
   NULL
 );
 ```
@@ -399,7 +399,7 @@ CALL `carto-un`.carto.CREATE_TILESET(
     FROM `carto-do-public-data.natural_earth.geography_glo_roads_410`
   )
   ''',
-  R'''`cartobq.maps.natural_earth_roads`''',
+  R'''`<my-project>.<my-dataset>.natural_earth_roads`''',
   STRUCT(
     "Tileset name" AS name,
     "Tileset description" AS description,

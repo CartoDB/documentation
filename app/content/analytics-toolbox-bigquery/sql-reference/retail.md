@@ -301,8 +301,8 @@ The procedure outputs the following:
 ```sql
 CALL `carto-un`.carto.FIND_TWIN_AREAS(
     -- Input queries
-    '''SELECT * FROM `cartobq.docs.twin_areas_origin_enriched_quadbin` LIMIT 1''',
-    '''SELECT * FROM `cartobq.docs.twin_areas_target_enriched_quadbin`''',
+    '''SELECT * FROM `<my-project>.<my-dataset>.twin_areas_origin_enriched_quadbin` LIMIT 1''',
+    '''SELECT * FROM `<my-project>.<my-dataset>.twin_areas_target_enriched_quadbin`''',
     -- Twin areas model inputs
     'quadbin',
     0.90,
@@ -671,8 +671,8 @@ The procedure outputs the following:
 ```sql
 CALL `carto-un`.carto.FIND_TWIN_AREAS_WEIGHTED(
     -- Input queries
-    '''SELECT * FROM `cartobq.docs.twin_areas_origin_enriched_quadbin` LIMIT 1''',
-    '''SELECT * FROM `cartobq.docs.twin_areas_target_enriched_quadbin`''',
+    '''SELECT * FROM `<my-project>.<my-dataset>.twin_areas_origin_enriched_quadbin` LIMIT 1''',
+    '''SELECT * FROM `<my-project>.<my-dataset>.twin_areas_target_enriched_quadbin`''',
     -- Twin areas model inputs
     'quadbin',
     NULL,
