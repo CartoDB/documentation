@@ -11,6 +11,10 @@ aliases:
 ---
 ## Creating simple tilesets
 
+{{% bannerNote type="warning" title="warning" %}}
+The sample tables `covid19_vaccinated_usa_blockgroups`, `pluto_nyc` are no longer publicly available. Replace `<my-project>.<my-dataset>` with the location of your own data to run the queries that use them.
+{{%/ bannerNote %}}
+
 We provide a set of examples that showcase how to easily create simple tilesets allowing you to process and visualize very large spatial datasets stored in BigQuery. You should use it if you have a dataset with any geography type (point, line, or polygon) and you want to visualize it at an appropriate zoom level.
 ### COVID-19 vaccination progress in the USA (points)
 
@@ -21,8 +25,8 @@ The query used to produce the tileset is the following:
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
 CALL `carto-un`.carto.CREATE_TILESET(
-    "cartobq.maps.covid19_vaccinated_usa_blockgroups",
-    "`cartobq.maps.covid19_vaccination_usa_tileset`",
+    "<my-project>.<my-dataset>.covid19_vaccinated_usa_blockgroups",
+    "`<my-project>.<my-dataset>.covid19_vaccination_usa_tileset`",
     null
 )
 ```
@@ -68,11 +72,11 @@ This example shows in a very effective manner the historical growth of New York 
 CALL `carto-un`.carto.CREATE_TILESET(
     R'''
     (   SELECT geometry AS geom, YearBuilt
-        FROM cartobq.maps.pluto_nyc
+        FROM <my-project>.<my-dataset>.pluto_nyc
         WHERE YearBuilt > 0
     )
     ''',
-    "`cartobq.maps.nyc_footprints_tileset`",
+    "`<my-project>.<my-dataset>.nyc_footprints_tileset`",
     null
 );
 ```
@@ -101,7 +105,7 @@ CALL `carto-un`.carto.CREATE_SIMPLE_TILESET(
   FROM `carto-do-public-data.natural_earth.geography_glo_roads_410`
 ) _input
   ''',
-  R'''`cartobq.maps.natural_earth_roads`''',
+  R'''`<my-project>.<my-dataset>.natural_earth_roads`''',
   R'''
   {
       "zoom_min": 0,

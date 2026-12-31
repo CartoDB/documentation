@@ -12,6 +12,10 @@ aliases:
 
 ## Find similar locations based on their trade areas
 
+{{% bannerNote type="warning" title="warning" %}}
+The sample table `similar_locations_example_sociodemo` is no longer publicly available. Replace `<my-project>.<my-dataset>` with the location of your own data to run the queries that use it.
+{{%/ bannerNote %}}
+
 In the retail and CPG industries, it is common to find the need to understand a set of candidate locations when making different supply and stock decisions. In this example, we follow the steps that one can follow using CARTO and the Analytics Toolbox to rank a set of locations based on the demographic similarity to a chosen location.
 
 These are the main steps to follow, starting with a set of locations:
@@ -82,7 +86,7 @@ CALL `carto-un`.carto.ENRICH_POLYGONS(
    'SELECT * FROM `<your-project>.<your-dataset>.stores_trade_areas`',
    'geom',
    -- External data available for Des Moines
-   'SELECT * FROM `cartobq.docs.similar_locations_example_sociodemo`',
+   'SELECT * FROM `<my-project>.<my-dataset>.similar_locations_example_sociodemo`',
    'geom',
    [
       ('total_pop', 'sum'),

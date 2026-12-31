@@ -11,6 +11,10 @@ aliases:
 ---
 ## Applying the Twin Areas analysis to find the most similar location in Texas, US to the locations of the top 10 liquor stores in 2019 in Iowa.
 
+{{% bannerNote type="warning" title="warning" %}}
+The sample table `twin_areas_custom` is no longer publicly available. Replace `<my-project>.<my-dataset>` with the location of your own data to run the queries that use it.
+{{%/ bannerNote %}}
+
 [The Twin Areas analysis](https://carto.com/blog/spatial-data-science-site-planning/) consists in three main steps:
 - Select relevant variables given the characteristics of your business (e.g. population, income, etc.), coming from either our [Data Observatory (DO)](https://carto.com/spatial-data-catalog/) or from your own data tables;
 
@@ -30,7 +34,7 @@ CALL `carto-un`.carto.GRIDIFY_ENRICH(
     'carto-data.ac_7xhfwyml',
     -- Custom data enrichment
     '''
-    SELECT geom, count_qualified FROM `cartobq.docs.twin_areas_custom`
+    SELECT geom, count_qualified FROM `<my-project>.<my-dataset>.twin_areas_custom`
     ''',
     [('count_qualified','count')],
     0,"uniform",
@@ -56,7 +60,7 @@ CALL `carto-un`.carto.GRIDIFY_ENRICH(
     'carto-data.ac_7xhfwyml',
     -- Custom data enrichment
     '''
-    SELECT geom, count_qualified FROM `cartobq.docs.twin_areas_custom`
+    SELECT geom, count_qualified FROM `<my-project>.<my-dataset>.twin_areas_custom`
     ''',
     [('count_qualified','count')],
     0,"uniform",
@@ -88,7 +92,7 @@ CALL
     -- Maximum number of twin areas
     NULL,
     -- Output prefix used to store the results: <output_prefix>_model_pca_components for the PCA model and <output_prefix>_<origin_cell_ID>_results for the results
-    'cartobq.docs.twin_areas');
+    '<my-project>.<my-dataset>.twin_areas');
 ```
 
 <iframe width="640px" height="360px" src="https://gcp-us-east1.app.carto.com/map/3fdf0e74-7301-4a19-81a9-d6a21dadc691" title="Twin Areas in Texas, US for the locations of the top 10 liquor stores in 2019 in Iowa."></iframe>

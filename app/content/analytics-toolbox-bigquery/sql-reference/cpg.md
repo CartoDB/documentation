@@ -187,12 +187,12 @@ The procedure outputs the following:
 CALL `carto-un`.carto.FIND_SIMILAR_LOCATIONS(
     -- Origin location
     """
-        SELECT * FROM `cartobq.docs.similar_locations_enriched`
+        SELECT * FROM `<my-project>.<my-dataset>.similar_locations_enriched`
         WHERE location_id = '001'
     """,
     -- Target locations (candidates)
     """
-        SELECT * FROM `cartobq.docs.similar_locations_enriched`
+        SELECT * FROM `<my-project>.<my-dataset>.similar_locations_enriched`
         WHERE location_id <> '001'
     """,
     -- Similar locations model inputs
@@ -245,12 +245,12 @@ The procedure outputs the following:
 ```sql
 CALL `carto-un`.carto.FIND_SIMILAR_LOCATIONS_WEIGHTED(
     """
-        SELECT * FROM `cartobq.docs.similar_locations_enriched`
+        SELECT * FROM `<my-project>.<my-dataset>.similar_locations_enriched`
         WHERE location_id = '001'
     """,
     -- Target locations (candidates)
     """
-        SELECT * FROM `cartobq.docs.similar_locations_enriched`
+        SELECT * FROM `<my-project>.<my-dataset>.similar_locations_enriched`
         WHERE location_id <> '001'
     """,
     -- Similar locations model inputs

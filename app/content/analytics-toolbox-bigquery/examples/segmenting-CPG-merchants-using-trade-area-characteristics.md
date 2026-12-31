@@ -38,11 +38,11 @@ CALL `carto-un`.carto.GENERATE_TRADE_AREAS(
    --method options
    "{'buffer':500.0}",
    --output_prefix
-   'cartobq.docs.cpg_product_launch_bay_area_high_urban'
+   '<my-project>.<my-dataset>.cpg_product_launch_bay_area_high_urban'
 );
 ```
 
-An example of the table produced by the above function, `cartobq.docscpg_product_launch_bay_area_high_urban_trade_areas`, 
+An example of the table produced by the above function, `carto-public-resources.docs.cpg_product_launch_bay_area_high_urban_trade_areas`, 
 is illustrated below. `store_id` is the unique identifier of each location and `geom` is the geometry of the trade area.
 
 <div style="text-align:center" >
@@ -67,7 +67,7 @@ In this example, we consider the following features would be the relevant for th
 - Points of Interest: Total number of restaurants and cafés in area  (i.e. HORECA count).
 
 In order to enrich with the previous data, we simulate the scenario in which the user:
-- Has the consumer spending data in their own 1st party tables, which can be found at: `cartobq.docs.cpg_product_launch_bay_area_consumer_spending`; and
+- Has the consumer spending data in their own 1st party tables, which can be found at: `carto-public-resources.cpg_product_launch_bay_area_map.consumer_spending`; and
 - adds one pre-processed feature to the input table, the total number of HORECA POIs inside each trade area, directly computed in the input query (see query below).
 
 {{% bannerNote title="Note" %}}
@@ -78,10 +78,10 @@ The query to get the number of HORECA POIs within each merchant’s trade area i
 
 ```sql
 SELECT t.*, CAST(IFNULL(horeca_count,0) as FLOAT64) as horeca_count
- from `cartobq.docs.cpg_product_launch_bay_area_high_urban` t
+ from `carto-public-resources.docs.cpg_product_launch_bay_area_high_urban_trade_areas` t
  LEFT JOIN (SELECT a.store_id,count(*) as horeca_count
-FROM `cartobq.docs.cpg_product_launch_bay_area_high_urban` a
-CROSS JOIN `cartobq.docs.cpg_product_launch_bay_area_high_urban` b
+FROM `carto-public-resources.docs.cpg_product_launch_bay_area_high_urban_trade_areas` a
+CROSS JOIN `carto-public-resources.docs.cpg_product_launch_bay_area_high_urban_trade_areas` b
 WHERE ST_INTERSECTS(ST_CENTROID(b.geom), a.geom)
 GROUP BY a.store_id) c on t.store_id = c.store_id
 ```
@@ -110,14 +110,14 @@ GROUP BY a.store_id) c on t.store_id = c.store_id
      FROM `cartodb-on-gcp-pm-team.antonis.cpg_product_launch_bay_area_consumer_spending`
    ''' ,
  --output_prefix
-   'cartobq.docs.cpg_product_launch_bay_area_step_2'
+   '<my-project>.<my-dataset>.cpg_product_launch_bay_area_step_2'
 )
 ```
 
 The outputs of this step are:
-- The final enriched table `cartobq.docs.cpg_product_launch_bay_area_step_2_custom_enrich`, 
-- A table with the correlation between every pair of features `cartobq.docs.cpg_product_launch_bay_area_step_2_correlation`
-- A table with descriptive statistics for each feature `cartobq.docs.cpg_product_launch_bay_area_step_2_descriptives`.
+- The final enriched table `<my-project>.<my-dataset>.cpg_product_launch_bay_area_step_2_custom_enrich`, 
+- A table with the correlation between every pair of features `<my-project>.<my-dataset>.cpg_product_launch_bay_area_step_2_correlation`
+- A table with descriptive statistics for each feature `<my-project>.<my-dataset>.cpg_product_launch_bay_area_step_2_descriptives`.
 
 Examples of the last two tables can be seen below.
 
@@ -139,27 +139,27 @@ This table contains the descriptive statistics for each feature. A row correspon
 
 ### Step 3.- Running the segmentation algorithm
 
-In this step, the enriched table from step 2, `cartobq.docs.cpg_product_launch_bay_area_step_2_enrich`, is used for segmenting the different merchants by means of the [KMeans](https://en.wikipedia.org/wiki/K-means_clustering) clustering algorithm. The user needs to define whether Principal Component Analysis (PCA) should be used or not, by specifying the `pca_explainability_factor`. In this case, it is set at 0.9. In addition, the user defines the clustering scenarios to be tested, for example 6 and 7 clusters.
+In this step, the enriched table from step 2, `<my-project>.<my-dataset>.cpg_product_launch_bay_area_step_2_enrich`, is used for segmenting the different merchants by means of the [KMeans](https://en.wikipedia.org/wiki/K-means_clustering) clustering algorithm. The user needs to define whether Principal Component Analysis (PCA) should be used or not, by specifying the `pca_explainability_factor`. In this case, it is set at 0.9. In addition, the user defines the clustering scenarios to be tested, for example 6 and 7 clusters.
 
 {{% customSelector %}}𝅺{{%/ customSelector %}}
 ```sql
 CALL `carto-un`.carto.RUN_CUSTOMER_SEGMENTATION(
 --select the source table of merchants enriched with geospatial characteristics
-  'cartobq.docs.cpg_product_launch_bay_area_step_2_enrich',
+  '<my-project>.<my-dataset>.cpg_product_launch_bay_area_step_2_enrich',
 --select the number of clusters to be identified (two analyses to identify 6 and 7 clusters respectively)
    [6, 7],
 --PCA explainability ratio
    0.9,
 --output prefix
-   'cartobq.docs.cpg_product_launch_bay_area_step_3'
+   '<my-project>.<my-dataset>.cpg_product_launch_bay_area_step_3'
 );
 ```
 
 The output gives the customers´ locations assigned to segments, as well as a series of descriptive statistics that focus on features (e.g., the percentiles of the entire input data and of each segment, for each variable), or that focus on the quality of the model output.
 The output tables can be found at:
 - Segment assignment: `carto-public-resources.docs.cpg_product_launch_bay_area_step_3_clusters`
-- Segments descriptives: `cartobq.docs.cpg_product_launch_bay_area_step_3_clusters_descr`
-- Clustering statistics: `cartobq.docs.cpg_product_launch_bay_area_step_3_clusters_stats`
+- Segments descriptives: `<my-project>.<my-dataset>.cpg_product_launch_bay_area_step_3_clusters_descr`
+- Clustering statistics: `<my-project>.<my-dataset>.cpg_product_launch_bay_area_step_3_clusters_stats`
 
 Below we can see the resulting segment assignment table in which we have every merchant assigned to one cluster. Columns `cluster_6` and `cluster_7` contain the cluster to wich each merchant is assigned to when solving for 6 and 7 clusters, respectively.
 

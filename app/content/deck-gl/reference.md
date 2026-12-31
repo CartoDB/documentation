@@ -123,7 +123,7 @@ function App({viewState}) {
   const layer = new CartoLayer({
     type: MAP_TYPES.TABLE,
     connection: 'bigquery',
-    data: 'cartobq.testtables.h3',
+    data: '<my-project>.<my-dataset>.h3',
     geoColumn: 'h3',
     aggregationExp: 'AVG(population) as population',
     getFillColor: [238, 77, 90],

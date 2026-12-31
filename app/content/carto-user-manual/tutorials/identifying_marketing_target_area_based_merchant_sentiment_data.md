@@ -97,8 +97,6 @@ We will then construct spatial indexes to identify the best areas to launch a ca
 
     When the operation is finished, rename the source and layer to "POIs with coffee sentiment score", and style the buffer according to the config seen below.
 
-    We have also saved it in the address "cartobq.cpg_marketing_sentiment_analysis_map.pois_with_coffee_sentiment_score", so you can also select using a custom query.
-
     Delete all previous sources, leave only "POIs with coffee sentiment score".
 
    ![POIs with coffee sentiment score](/img/cloud-native-workspace/tutorials/tutorial18_map_cpg_sentiment_pois_with_coffee_sentiment_score.png)
@@ -112,7 +110,7 @@ We will then construct spatial indexes to identify the best areas to launch a ca
     ```sql
     with pois as (
         SELECT poi_data.*,`carto-un`.carto.QUADBIN_FROMGEOGPOINT(geom, 17) as quadbin
-        FROM `cartobq.cpg_marketing_sentiment_analysis_map.pois_with_coffee_sentiment_score` poi_data
+        FROM `<my-project>.<my-dataset>.pois_with_coffee_sentiment_score` poi_data
     )
 
     SELECT quadbin,
@@ -129,8 +127,6 @@ We will then construct spatial indexes to identify the best areas to launch a ca
 8. Save the new source as a new table, by clicking on "Create table from query" in the SQL editor. Save in the CARTO Data Warehouse, under the folder "organization data", "shared". Name as "market_plan_poi_quadbins".
 
     When the operation is finished, rename the source and layer to "Aggregated POIs", and style the buffer according to the config seen below.
-
-    We have also saved it in the address "cartobq.cpg_marketing_sentiment_analysis_map.market_plan_poi_quadbins", so you can also select using a custom query.
 
     Delete the custom query source with which we have created this new layer.
 
@@ -150,7 +146,7 @@ We will then construct spatial indexes to identify the best areas to launch a ca
         ( (footfall_sum - AVG(footfall_sum) OVER () ) /
          NULLIF(STDDEV_POP(footfall_sum) OVER (), 0)
         ) AS footfall_sum_normalized
-	FROM `cartobq.cpg_marketing_sentiment_analysis_map.market_plan_poi_quadbins`
+	FROM `<my-project>.<my-dataset>.market_plan_poi_quadbins`
     )
 
     SELECT *, (0.5*coffee_sentiment_sum_normalized + 0.25*footfall_sum_normalized + 0.25*reviews_sum_normalized) as index_score
